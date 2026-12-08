@@ -1,0 +1,38 @@
+# Daniel Ripper Vitorino
+
+> Fullstack developer based in Americana, São Paulo, Brazil. Builds websites and custom systems end to end with React, Next.js, Node.js, Nest.js and TypeScript. Four years of production experience (Hybriun, Hyundai Autoever). Open to remote roles and available for freelance projects, working as a contractor (PJ) in GMT-3 with overlap with US Eastern hours.
+
+## Services
+
+- Websites and landing pages for businesses, designed and built by hand
+- Custom systems: REST APIs, internal tools, admin panels and desktop apps
+- End-to-end delivery: requirements gathering, architecture, development, testing and post-go-live support
+
+## Pages
+
+- [Portfolio](https://www.danielripper.com.br/): about, selected work, experience, skills and contact
+- [Labs — storefront studies](https://www.danielripper.com.br/labs): gallery of landing pages for Brazilian local businesses; one is real client work (Açougue MABI), the others are self-directed studies of fictional businesses
+- [Açougue MABI](https://www.danielripper.com.br/mabi): live landing page for a real client, a premium-cuts butcher shop that takes orders on WhatsApp
+
+## Selected work
+
+- Açougue MABI (freelance, client work): public landing page plus the shop's internal system, a desktop app for the staff backed by a REST API and PostgreSQL. First built with Electron, Next.js and Nest.js; being migrated to .NET 10 (WPF and ASP.NET Core).
+- Hybriun (2024 — present, remote): end-to-end custom software across several production projects. A shared component layer cut delivery time on new interfaces by about 30%. Stack: Nest.js, TypeScript, React, Next.js, Prisma, MySQL.
+- Hyundai Autoever (2022 — 2024): internal corporate systems at a global automotive group, with structured QA, code review and Git Flow. Stack: Vue.js, Node.js, Express, MongoDB.
+
+## Skills
+
+JavaScript, TypeScript, React, Next.js, Vue.js, Node.js, Nest.js, Express.js, Prisma ORM, MySQL, MongoDB, PostgreSQL, .NET, REST APIs, HTML5, CSS3, Tailwind CSS, Git, Docker.
+
+## Education and languages
+
+- Bachelor's in Computer Science, Faculdade de Americana (FAM), expected 2026
+- Portuguese (native), English (advanced)
+
+## Contact
+
+- Email: danielrippervitorino@gmail.com
+- WhatsApp / phone: +55 (19) 98341-3233
+- GitHub: https://github.com/iDanielrv
+- LinkedIn: https://www.linkedin.com/in/daniel-ripperv
+- Instagram: https://instagram.com/dnripper

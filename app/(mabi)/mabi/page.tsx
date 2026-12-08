@@ -5,6 +5,12 @@ import "./mabi.css";
 
 export default function MabiPage() {
   useEffect(() => {
+    // Dentro da prévia de /labs a barra de rolagem não deve aparecer: o poster
+    // é fotografado sem ela, e a troca para o iframe ao vivo saltaria.
+    if (window.self !== window.top) {
+      document.documentElement.style.scrollbarWidth = "none";
+    }
+
     const anchors = document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
     const handlers: Array<{ el: HTMLAnchorElement; fn: (e: Event) => void }> = [];
     anchors.forEach((anchor) => {
