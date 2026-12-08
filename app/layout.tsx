@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 const SITE = "https://www.danielripper.com.br";
 
 const DESCRIPTION =
-  "Daniel Ripper Vitorino is a fullstack developer based in Americana, Brazil, with four years building production software in React, Next.js, Node.js and Nest.js. Previously at Hyundai Autoever, currently at Hybriun.";
+  "Daniel Ripper Vitorino is a fullstack developer in Americana, Brazil, building websites and custom systems with React, Next.js, Node.js and Nest.js. Four years of production experience (Hyundai Autoever, Hybriun); open to remote roles and freelance projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -67,6 +67,13 @@ const personJsonLd = {
   name: "Daniel Ripper Vitorino",
   url: SITE,
   jobTitle: "Fullstack Developer",
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Fullstack Developer",
+    occupationalCategory: "15-1252.00",
+    skills:
+      "Building websites and custom systems with React, Next.js, Node.js, Nest.js and TypeScript — available for remote roles and freelance projects.",
+  },
   description: DESCRIPTION,
   email: "danielrippervitorino@gmail.com",
   telephone: "+55-19-98341-3233",

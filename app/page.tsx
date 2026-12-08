@@ -38,15 +38,19 @@ export default function Home() {
         <h1>
           Four years shipping software that <em>stayed</em> shipped.
         </h1>
+        <p className="hero-lede">
+          Fullstack developer building websites and custom systems end to end.
+          Open to <b>remote roles</b> — and available for <b>freelance projects</b>.
+        </p>
         <div className="hero-facts">
           <span>
             <b>Fullstack</b> · React, Next.js, Node.js, Nest.js
           </span>
           <span>
-            <b>GMT-3</b> · overlap with US Eastern
+            <b>Websites &amp; custom systems</b> · delivered end to end
           </span>
           <span>
-            <b>Available</b> as contractor (PJ) · remote
+            <b>Remote &amp; freelance</b> (PJ) · GMT-3, US Eastern overlap
           </span>
         </div>
         <div className="hero-cta">
@@ -67,22 +71,25 @@ export default function Home() {
       <div className="about reveal">
         <p>
           I&apos;m <b>Daniel Ripper Vitorino</b>, a fullstack developer based in
-          Americana, São Paulo, Brazil. Over the past four years I&apos;ve
-          shipped production software end to end — from requirements gathering
-          to post-go-live support — with <b>React</b>, <b>Next.js</b>,{" "}
+          Americana, São Paulo, Brazil. For the past four years I&apos;ve built{" "}
+          <b>websites and custom systems</b> end to end — from requirements
+          gathering to post-go-live support — with <b>React</b>, <b>Next.js</b>,{" "}
           <b>Node.js</b>, <b>Nest.js</b> and <b>TypeScript</b>.
         </p>
         <p>
-          Today I build custom software at <b>Hybriun</b>, where a reusable
+          I care about software that <em>stays</em> shipped. A reusable
           component layer I designed cut delivery time on new interfaces by
-          around 30%. Before that I spent two years at <b>Hyundai Autoever</b>,
-          building internal corporate systems inside a global automotive group
-          with structured QA, code review and Git Flow as the norm.
+          around <b>30%</b>, and I&apos;ve carried production work in
+          environments with structured QA, code review and Git Flow as the norm
+          — including two years inside a global automotive group, Hyundai
+          Autoever, and ongoing work at Hybriun.
         </p>
         <p>
-          I work remotely as a contractor (PJ), in GMT-3 with overlap with US
-          Eastern hours, and I&apos;m finishing my Bachelor&apos;s in Computer
-          Science at Faculdade de Americana (FAM).
+          Today I also take on <b>independent projects</b> — building websites
+          and custom systems for businesses — working remotely as a contractor
+          (PJ), in GMT-3 with overlap with US Eastern hours. I&apos;m open to{" "}
+          <b>remote roles and freelance work</b> alike, and finishing my
+          Bachelor&apos;s in Computer Science at Faculdade de Americana (FAM).
         </p>
       </div>
 

@@ -89,11 +89,19 @@ a { color: inherit; }
   max-width: 15ch;
 }
 .hero h1 em { font-style: italic; color: var(--signal); }
+.hero-lede {
+  margin: 26px 0 0;
+  max-width: 54ch;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.hero-lede b { color: var(--ink); font-weight: 600; }
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 28px;
-  margin: 34px 0 0;
+  margin: 28px 0 0;
   font-family: var(--f-mono);
   font-size: 12.5px;
   color: var(--ink-3);
