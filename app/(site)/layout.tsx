@@ -1,6 +1,7 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,7 +13,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE = "https://www.danielripper.com.br";
 
 const DESCRIPTION =
   "Daniel Ripper Vitorino is a fullstack developer in Americana, Brazil, building websites and custom systems with React, Next.js, Node.js and Nest.js. Four years of production experience (Hyundai Autoever, Hybriun); open to remote roles and freelance projects.";

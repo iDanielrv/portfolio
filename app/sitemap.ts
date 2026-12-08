@@ -1,10 +1,11 @@
+import { SITE } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
-const SITE = "https://www.danielripper.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const routes = ["", "/labs", "/design", "/management", "/mabi"];
+  // /design e /management são internas (noindex) e ficam de fora
+  const routes = ["", "/labs", "/mabi"];
 
   return routes.map((path) => ({
     url: `${SITE}${path}`,

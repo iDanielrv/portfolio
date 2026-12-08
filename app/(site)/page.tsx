@@ -3,8 +3,10 @@ import { labs } from "@/lib/labs";
 import "./portfolio.css";
 
 const EMAIL = "danielrippervitorino@gmail.com";
-const PHONE_HREF = "tel:+5519983413233";
 const PHONE_TEXT = "+55 (19) 98341-3233";
+const WHATSAPP = `https://wa.me/5519983413233?text=${encodeURIComponent(
+  "Hi Daniel! I found your portfolio and would like to talk about a project.",
+)}`;
 const GITHUB = "https://github.com/iDanielrv";
 const LINKEDIN = "https://www.linkedin.com/in/daniel-ripperv";
 const INSTAGRAM = "https://instagram.com/dnripper";
@@ -36,6 +38,10 @@ export default function Home() {
       {/* ── HERO ── */}
       <section className="hero">
         <h1>
+          {/* nome e cargo no h1: é o que buscadores e IAs leem como assunto da página */}
+          <span className="hero-kicker">
+            Daniel Ripper Vitorino — Fullstack Developer
+          </span>
           Four years shipping software that <em>stayed</em> shipped.
         </h1>
         <p className="hero-lede">
@@ -57,8 +63,16 @@ export default function Home() {
           <a className="btn btn-solid" href="#work">
             See the work
           </a>
+          <a
+            className="btn btn-ghost"
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Message on WhatsApp
+          </a>
           <a className="btn btn-ghost" href={`mailto:${EMAIL}`}>
-            Get in touch
+            Email me
           </a>
         </div>
       </section>
@@ -85,10 +99,10 @@ export default function Home() {
           Autoever, and ongoing work at Hybriun.
         </p>
         <p>
-          Today I also take on <b>independent projects</b> — building websites
+          Today I also take on <b>independent projects</b>{" "}— building websites
           and custom systems for businesses — working remotely as a contractor
           (PJ), in GMT-3 with overlap with US Eastern hours. I&apos;m open to{" "}
-          <b>remote roles and freelance work</b> alike, and finishing my
+          <b>remote roles and freelance work</b>{" "}alike, and finishing my
           Bachelor&apos;s in Computer Science at Faculdade de Americana (FAM).
         </p>
       </div>
@@ -100,6 +114,47 @@ export default function Home() {
 
       <article className="case reveal">
         <div className="case-num">01</div>
+        <div className="case-body">
+          <h3>Açougue MABI — storefront and internal system</h3>
+          <div className="case-role">
+            Freelance · end to end · client work
+          </div>
+          <p>
+            A premium-cuts butcher shop, from the public page to the counter.
+            The landing page carries the shop&apos;s own identity and photographs
+            of its own cuts — no stock imagery — and every call to action opens a
+            WhatsApp conversation, so orders need no checkout to maintain.
+          </p>
+          <p>
+            Behind it, the shop&apos;s internal system: a desktop app for the
+            staff, backed by a REST API and PostgreSQL. First built with
+            Electron, Next.js and Nest.js, it is now being migrated to .NET 10
+            (WPF and ASP.NET Core) with behavior parity, so the operators never
+            notice the switch.
+          </p>
+          <div className="stack">
+            <span>Next.js</span>
+            <span>Nest.js</span>
+            <span>.NET 10</span>
+            <span>WPF</span>
+            <span>PostgreSQL</span>
+            <span>Tailwind CSS</span>
+          </div>
+          <Link className="case-link" href="/mabi">
+            See the live page <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="result">
+          <span className="result-big is-word">Live</span>
+          <span className="result-cap">
+            a real client — the public page is live, and the system behind the
+            counter is built by the same developer
+          </span>
+        </div>
+      </article>
+
+      <article className="case reveal">
+        <div className="case-num">02</div>
         <div className="case-body">
           <h3>Hybriun — custom software, end to end</h3>
           <div className="case-role">
@@ -129,7 +184,7 @@ export default function Home() {
       </article>
 
       <article className="case reveal">
-        <div className="case-num">02</div>
+        <div className="case-num">03</div>
         <div className="case-body">
           <h3>Hyundai Autoever — internal corporate systems</h3>
           <div className="case-role">Fullstack Developer · 2022 — 2024</div>
@@ -156,11 +211,11 @@ export default function Home() {
       </article>
 
       <article className="case reveal">
-        <div className="case-num">03</div>
+        <div className="case-num">04</div>
         <div className="case-body">
           <h3>Labs — storefront studies</h3>
           <div className="case-role">
-            Self-directed · art direction &amp; front-end
+            Studies &amp; client work · art direction &amp; front-end
           </div>
           <p>
             Landing pages for Brazilian local businesses — butcher, pet shop,
@@ -277,6 +332,8 @@ export default function Home() {
             "Prisma ORM",
             "MySQL",
             "MongoDB",
+            "PostgreSQL",
+            ".NET",
             "REST APIs",
             "HTML5",
             "CSS3",
@@ -363,7 +420,10 @@ export default function Home() {
               <a href={`mailto:${EMAIL}`}>Email</a> <span>{EMAIL}</span>
             </li>
             <li>
-              <a href={PHONE_HREF}>Phone</a> <span>{PHONE_TEXT}</span>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>{" "}
+              <span>{PHONE_TEXT}</span>
             </li>
             <li>
               <a href={GITHUB} target="_blank" rel="noopener noreferrer">

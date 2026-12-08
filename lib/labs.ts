@@ -171,16 +171,3 @@ export const labsCopy = {
     en: "The studies are hand-written HTML and CSS — no framework, no component library. Hover a card and the still becomes the real page, running. The pages themselves are in Portuguese, since that is who they were built for.",
   },
 } satisfies Record<string, Text>;
-
-/** Texto da seção Labs na home. */
-export const labsHomeCopy = {
-  title: { pt: "Labs", en: "Labs" },
-  lede: {
-    pt: "Landing pages para comércio local brasileiro — clientes fictícios, ofício real. HTML e CSS à mão, sem framework.",
-    en: "Landing pages for Brazilian local businesses — fictional clients, real craft. Hand-written HTML and CSS, no framework.",
-  },
-  cta: {
-    pt: "Ver a galeria com prévias ao vivo",
-    en: "See the gallery with live previews",
-  },
-} satisfies Record<string, Text>;

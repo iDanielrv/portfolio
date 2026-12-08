@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import "./design.css";
 
 /** Página interna de comparação — escrita em pt-BR porque o leitor é você. */
@@ -69,8 +70,11 @@ const directions: Direction[] = [
   },
 ];
 
-export const metadata = {
-  title: "Design lab — quatro versões clean | Daniel RV",
+export const metadata: Metadata = {
+  title: { absolute: "Design lab — quatro versões clean | Daniel RV" },
+  // página interna de decisão de design: não é para busca
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/design" },
 };
 
 export default function DesignPage() {
