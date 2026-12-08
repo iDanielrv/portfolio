@@ -12,9 +12,93 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE = "https://www.danielripper.com.br";
+
+const DESCRIPTION =
+  "Daniel Ripper Vitorino is a fullstack developer based in Americana, Brazil, with four years building production software in React, Next.js, Node.js and Nest.js. Previously at Hyundai Autoever, currently at Hybriun.";
+
 export const metadata: Metadata = {
-  title: "Daniel Ripper V. — Fullstack Developer",
-  description: "Fullstack Developer Portfolio",
+  metadataBase: new URL(SITE),
+  title: {
+    default: "Daniel Ripper Vitorino — Fullstack Developer",
+    template: "%s — Daniel Ripper Vitorino",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "Daniel Ripper Vitorino",
+    "Fullstack Developer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Nest.js",
+    "TypeScript",
+    "Americana",
+    "Brazil",
+    "Remote contractor",
+  ],
+  authors: [{ name: "Daniel Ripper Vitorino", url: SITE }],
+  creator: "Daniel Ripper Vitorino",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: SITE,
+    siteName: "Daniel Ripper Vitorino",
+    title: "Daniel Ripper Vitorino — Fullstack Developer",
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Daniel Ripper Vitorino — Fullstack Developer",
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+};
+
+// Structured data (schema.org/Person) — read by search engines and AI to
+// understand who this site is about and link identities via `sameAs`.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Daniel Ripper Vitorino",
+  url: SITE,
+  jobTitle: "Fullstack Developer",
+  description: DESCRIPTION,
+  email: "danielrippervitorino@gmail.com",
+  telephone: "+55-19-98341-3233",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Americana",
+    addressRegion: "SP",
+    addressCountry: "BR",
+  },
+  worksFor: { "@type": "Organization", name: "Hybriun" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Faculdade de Americana (FAM)",
+  },
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "Node.js",
+    "Nest.js",
+    "TypeScript",
+    "Prisma",
+    "MySQL",
+    "MongoDB",
+    "Vue.js",
+    "REST APIs",
+  ],
+  knowsLanguage: ["Portuguese", "English"],
+  sameAs: [
+    "https://github.com/iDanielrv",
+    "https://www.linkedin.com/in/daniel-ripperv",
+    "https://instagram.com/dnripper",
+  ],
 };
 
 export default function RootLayout({
@@ -35,7 +119,15 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -7,6 +7,7 @@ const PHONE_HREF = "tel:+5519983413233";
 const PHONE_TEXT = "+55 (19) 98341-3233";
 const GITHUB = "https://github.com/iDanielrv";
 const LINKEDIN = "https://www.linkedin.com/in/daniel-ripperv";
+const INSTAGRAM = "https://instagram.com/dnripper";
 
 export default function Home() {
   return (
@@ -14,6 +15,9 @@ export default function Home() {
       <header className="bar">
         <div className="bar-mark">DANIEL RIPPER VITORINO</div>
         <ul className="bar-nav">
+          <li>
+            <a href="#about">About</a>
+          </li>
           <li>
             <a href="#work">Work</a>
           </li>
@@ -54,6 +58,33 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      {/* ── ABOUT ── */}
+      <h2 className="sec-label" id="about">
+        About
+      </h2>
+
+      <div className="about reveal">
+        <p>
+          I&apos;m <b>Daniel Ripper Vitorino</b>, a fullstack developer based in
+          Americana, São Paulo, Brazil. Over the past four years I&apos;ve
+          shipped production software end to end — from requirements gathering
+          to post-go-live support — with <b>React</b>, <b>Next.js</b>,{" "}
+          <b>Node.js</b>, <b>Nest.js</b> and <b>TypeScript</b>.
+        </p>
+        <p>
+          Today I build custom software at <b>Hybriun</b>, where a reusable
+          component layer I designed cut delivery time on new interfaces by
+          around 30%. Before that I spent two years at <b>Hyundai Autoever</b>,
+          building internal corporate systems inside a global automotive group
+          with structured QA, code review and Git Flow as the norm.
+        </p>
+        <p>
+          I work remotely as a contractor (PJ), in GMT-3 with overlap with US
+          Eastern hours, and I&apos;m finishing my Bachelor&apos;s in Computer
+          Science at Faculdade de Americana (FAM).
+        </p>
+      </div>
 
       {/* ── SELECTED WORK ── */}
       <h2 className="sec-label" id="work">
@@ -338,6 +369,12 @@ export default function Home() {
                 LinkedIn
               </a>{" "}
               <span>daniel-ripperv</span>
+            </li>
+            <li>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>{" "}
+              <span>@dnripper</span>
             </li>
           </ul>
         </div>

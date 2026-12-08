@@ -137,6 +137,17 @@ a { color: inherit; }
   background: var(--rule);
 }
 
+/* ── SOBRE ── */
+.about { max-width: 64ch; padding: 6px 0 4px; }
+.about p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.about p:last-child { margin-bottom: 0; }
+.about b { color: var(--ink); font-weight: 600; }
+
 /* ── CASOS ── */
 .case {
   display: grid;
