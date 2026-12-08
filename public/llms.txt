@@ -10,9 +10,9 @@
 
 ## Pages
 
-- [Portfolio](https://www.danielripper.com.br/): about, selected work, experience, skills and contact
-- [Labs — storefront studies](https://www.danielripper.com.br/labs): gallery of landing pages for Brazilian local businesses; one is real client work (Açougue MABI), the others are self-directed studies of fictional businesses
-- [Açougue MABI](https://www.danielripper.com.br/mabi): live landing page for a real client, a premium-cuts butcher shop that takes orders on WhatsApp
+- [Portfolio](https://danielripper.com.br/): about, selected work, experience, skills and contact
+- [Labs — storefront studies](https://danielripper.com.br/labs): gallery of landing pages for Brazilian local businesses; one is real client work (Açougue MABI), the others are self-directed studies of fictional businesses
+- [Açougue MABI](https://danielripper.com.br/mabi): live landing page for a real client, a premium-cuts butcher shop that takes orders on WhatsApp
 
 ## Selected work
 

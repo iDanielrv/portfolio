@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import "../../globals.css";
 
@@ -11,7 +12,6 @@ import "../../globals.css";
  * carregamento completo de página, o que aqui não importa: são sites distintos.
  */
 
-const SITE = "https://www.danielripper.com.br";
 const TITLE = "Açougue MABI - Cortes Premium & Artesanais";
 const DESCRIPTION =
   "Açougue de cortes premium com pedido direto pelo WhatsApp. Picanha, costela, burger artesanal e mais, com procedência garantida.";

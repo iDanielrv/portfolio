@@ -1,6 +1,6 @@
+import { SITE } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
-const SITE = "https://www.danielripper.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
