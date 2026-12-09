@@ -1,6 +1,7 @@
 "use client";
 
 import type { Section } from "../lib/types";
+import { logout } from "../login/actions";
 
 export const NAV: { id: Section; slug: string; label: string }[] = [
   { id: "dashboard", slug: "resumo", label: "Resumo" },
@@ -57,7 +58,12 @@ export function Sidebar({
         })}
       </nav>
 
-      <p className="mg-rail-foot">Os dados ficam salvos só neste navegador.</p>
+      <div className="mg-rail-foot">
+        <p style={{ margin: 0 }}>Os dados ficam salvos só neste navegador.</p>
+        <form action={logout}>
+          <button type="submit" className="mg-link mg-logout">Sair</button>
+        </form>
+      </div>
     </aside>
   );
 }
