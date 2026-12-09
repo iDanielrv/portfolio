@@ -431,3 +431,16 @@ input[type="date"].mg-input { flex: 0 1 170px; }
   background: var(--ink);
   transform: translateX(-50%);
 }
+
+/* ---------- login ---------- */
+.mg-login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+.mg-login-card { width: 100%; max-width: 380px; padding: 32px 28px; }
+.mg-login-card h1 { margin: 0 0 4px; font-size: 24px; }
+.mg-login-card .mg-sub { margin: 0 0 24px; }
+.mg-login-form { display: grid; gap: 16px; }
+.mg-login-field { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.mg-login-field .mg-input { width: 100%; font-weight: 400; }
+.mg-login-error { margin: 0; color: var(--out); font-size: 14px; }
+.mg-login-btn { width: 100%; justify-content: center; margin-top: 4px; }
+.mg-login-btn:disabled { opacity: 0.7; cursor: progress; }
+.mg-logout { padding: 0; margin-top: 8px; }
