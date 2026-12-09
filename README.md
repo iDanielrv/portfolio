@@ -8,10 +8,9 @@ Portfolio pessoal construído com [Next.js](https://nextjs.org) (App Router) e T
 - **`/pt`** — a mesma home em português, escrita para buscas como "desenvolvedor em Americana". As duas versões se apontam com `hreflang` (metadata e sitemap) e têm um botão de idioma no cabeçalho. Mudou o texto de uma, mude o da outra.
 - **`/labs`** — galeria de landing pages para comércio local. Cada card mostra um poster estático e troca para a página ao vivo (iframe) no hover.
 - **`/mabi`** — landing page do Açougue Mabi, cliente real. Aparece também como card em destaque no `/labs`. Hospedada aqui temporariamente; deve sair para um projeto próprio no futuro.
-- **`/design`** — comparação interna de direções visuais para a home (`noindex`).
 - **`/management`** — protótipo de painel de gestão que guarda dados no `localStorage` (`noindex`).
 
-`/design` e `/management` ficam fora do `sitemap.xml`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
+`/management` fica fora do `sitemap.xml`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
 
 ## Estrutura
 
@@ -26,7 +25,6 @@ app/
     portfolio.css
     opengraph-image.png
     labs/               # rota "/labs" — galeria (page, LabPreview, labs.css, opengraph-image)
-    design/             # rota "/design" (noindex)
   (site-pt)/pt/         # rota "/pt" — layout raiz em pt-BR (só para o <html lang>), page usa o portfolio.css de (site)
   (mabi)/mabi/          # rota "/mabi" — layout raiz próprio em pt-BR, sem o JSON-LD do portfolio
     layout.tsx
@@ -43,7 +41,6 @@ public/
   labs/<slug>/          # demos estáticas (HTML + CSS à mão, noindex)
   labs/posters/         # posters das prévias, gerados por scripts/make-posters.mjs
   mabi/                 # imagens da landing page do Mabi
-  design/               # variações de design da home (noindex)
 scripts/
   make-posters.mjs      # fotografa cada demo emoldurada e gera os .webp
   make-og.mjs           # gera a imagem de Open Graph

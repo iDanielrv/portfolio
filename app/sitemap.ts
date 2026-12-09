@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, lastModified, changeFrequency: "monthly", priority: 1, alternates: { languages: homeLanguages } },
     { url: `${SITE}/pt`, lastModified, changeFrequency: "monthly", priority: 1, alternates: { languages: homeLanguages } },
-    // /design e /management são internas (noindex) e ficam de fora
+    // /management é interna (noindex) e ficam de fora
     { url: `${SITE}/labs`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/mabi`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
