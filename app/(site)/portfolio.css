@@ -379,3 +379,18 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .reveal { animation: none; }
 }
+
+/* troca de idioma: fora do .bar-nav para continuar visível no celular */
+.bar-lang {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  padding: 4px 10px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.bar-lang:hover,
+.bar-lang:focus-visible { color: var(--signal); border-color: var(--signal); }
