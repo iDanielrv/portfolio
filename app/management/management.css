@@ -362,3 +362,72 @@ li:first-child > .mg-note-item { border-top: 0; }
 }
 
 input[type="date"].mg-input { flex: 0 1 170px; }
+
+/* ── metas: mês, ritmo e alvo numérico ── */
+.mg-month { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.mg-month-label h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.mg-month-label h2::first-letter { text-transform: uppercase; }
+.mg-month-label p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.mg-month-label { min-width: 210px; text-align: center; }
+.mg-month-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mg-month-btn:hover { border-color: var(--pen); color: var(--pen); }
+.mg-note { margin: 0 0 20px; color: var(--ink-2); }
+.mg-newgoal { padding: 14px; margin-bottom: 20px; }
+.mg-input--tiny { flex: 0 1 90px; }
+.mg-repeat { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.mg-repeat input { accent-color: var(--pen); }
+.mg-tag {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+  vertical-align: 2px;
+}
+.mg-status { font-size: 13px; font-weight: 700; color: var(--pen); }
+.mg-goal.is-reached .mg-status { color: var(--in); }
+.mg-goal.is-behind .mg-status { color: var(--out); }
+.mg-goal-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.mg-goal-count { margin: 0; color: var(--ink-2); }
+.mg-goal-count b { font-size: 26px; color: var(--ink); }
+.mg-stepper { display: flex; gap: 6px; }
+.mg-stepper .mg-btn { min-width: 52px; padding: 6px 12px; }
+.mg-btn:disabled { opacity: 0.35; cursor: default; }
+.mg-track { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.mg-track i { display: block; height: 100%; background: var(--pen); }
+.mg-goal.is-reached .mg-track i { background: var(--in); }
+.mg-pace { position: relative; height: 22px; }
+.mg-pace span {
+  position: absolute;
+  top: -12px;
+  transform: translateX(-50%);
+  padding-top: 14px;
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* risco vertical sobre a barra, na posição de "hoje" */
+.mg-pace span::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}

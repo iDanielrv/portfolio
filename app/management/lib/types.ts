@@ -43,8 +43,26 @@ export type FinanceEntry = {
   date: string;
 };
 
+/**
+ * - count: alvo numérico ("fechar 2 clientes"), avança com +1
+ * - check: sim ou não ("publicar portfólio")
+ * - percent: metas antigas, de antes do alvo numérico; mantêm a barra de arrastar
+ */
+export type GoalKind = "count" | "check" | "percent";
+
 export type Goal = {
   id: string;
   title: string;
-  progress: number;
+  /** AAAA-MM. Metas antigas não têm: recebem o mês em que forem abertas. */
+  month?: string;
+  kind?: GoalKind;
+  target?: number;
+  current?: number;
+  done?: boolean;
+  /** só nas metas "percent" */
+  progress?: number;
+  /** cria uma cópia zerada no mês seguinte */
+  repeat?: boolean;
+  /** id da meta do mês anterior que gerou esta cópia */
+  copiedFrom?: string;
 };

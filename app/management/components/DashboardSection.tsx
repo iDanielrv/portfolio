@@ -1,4 +1,5 @@
 import { formatBRL, formatDate, todayISO } from "../lib/format";
+import { currentMonth, goalPace, goalRatio, monthTime, PACE_LABEL } from "../lib/goals";
 import type { CalendarEvent, FinanceEntry, Goal, KanbanCard, Todo } from "../lib/types";
 
 export function DashboardSection({
@@ -27,7 +28,10 @@ export function DashboardSection({
     .filter((e) => e.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 3);
-  const openGoals = goals.filter((g) => g.progress < 100);
+  const time = monthTime(currentMonth());
+  const monthGoals = goals.filter((g) => g.month === currentMonth());
+  const openGoals = monthGoals.filter((g) => goalRatio(g) < 1);
+  const elapsed = time.phase === "current" ? time.elapsed : 0;
 
   return (
     <>
@@ -95,22 +99,29 @@ export function DashboardSection({
 
         <section className="mg-sheet mg-block" aria-labelledby="ov-metas">
           <div className="mg-block-head">
-            <h2 id="ov-metas">Metas em aberto</h2>
+            <h2 id="ov-metas">Metas do mês</h2>
             <a href="#metas">Metas</a>
           </div>
           {openGoals.length ? (
             <ul className="mg-mini">
-              {openGoals.slice(0, 4).map((g) => (
-                <li key={g.id}>
-                  {g.title} <span className="num">· {g.progress}%</span>
-                  <div className="mg-bar" aria-hidden="true">
-                    <i style={{ width: `${g.progress}%` }} />
-                  </div>
-                </li>
-              ))}
+              {openGoals.slice(0, 4).map((g) => {
+                const pace = g.kind === "check" ? null : goalPace(g, elapsed);
+                return (
+                  <li key={g.id}>
+                    {g.title}{" "}
+                    <span className={`num ${pace === "behind" ? "mg-out" : "mg-sub"}`} style={{ fontSize: 13 }}>
+                      · {g.kind === "count" ? `${g.current ?? 0} de ${g.target}` : g.kind === "check" ? "a fazer" : `${Math.round(goalRatio(g) * 100)}%`}
+                      {pace && ` · ${PACE_LABEL[pace].toLowerCase()}`}
+                    </span>
+                    <div className="mg-bar" aria-hidden="true">
+                      <i style={{ width: `${Math.round(goalRatio(g) * 100)}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           ) : (
-            <p className="mg-sub">{goals.length ? "Todas as metas foram concluídas." : "Nenhuma meta definida."}</p>
+            <p className="mg-sub">{monthGoals.length ? "Todas as metas do mês foram atingidas." : "Nenhuma meta para este mês."}</p>
           )}
         </section>
       </div>

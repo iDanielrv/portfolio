@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import "./management.css";
 import { useLocalStorage } from "./lib/useLocalStorage";
 import { todayISO } from "./lib/format";
+import { currentMonth, normalizeGoal, repeatsFor, shiftMonth } from "./lib/goals";
 import type { Section, Todo, Note, KanbanCard, CalendarEvent, FinanceEntry, Goal } from "./lib/types";
 import { NAV, Sidebar } from "./components/Sidebar";
 import { DashboardSection } from "./components/DashboardSection";
@@ -39,6 +40,26 @@ export default function GestaoPage() {
   const [finance, setFinance, r6] = useLocalStorage<FinanceEntry[]>("gestao:finance", []);
   const [goals, setGoals, r7] = useLocalStorage<Goal[]>("gestao:goals", []);
   const ready = r1 && r2 && r3 && r4 && r5 && r6 && r7;
+
+  // Metas: dá mês e tipo às antigas e cria as cópias das metas que repetem,
+  // mês a mês até o atual (quem ficou meses sem abrir o painel não perde a corrente).
+  useEffect(() => {
+    if (!r7) return;
+    const now = currentMonth();
+    const settle = (list: Goal[]) => {
+      let next = list.map((g) => normalizeGoal(g, now));
+      const months = next.filter((g) => g.repeat).map((g) => g.month!);
+      if (months.length) {
+        for (let m = shiftMonth(months.sort()[0], 1); m <= now; m = shiftMonth(m, 1)) {
+          next = [...next, ...repeatsFor(next, m)];
+        }
+      }
+      return next;
+    };
+    const settled = settle(goals);
+    const changed = settled.length !== goals.length || goals.some((g) => !g.month || !g.kind);
+    if (changed) setGoals(settle);
+  }, [r7, goals, setGoals]);
 
   const today = todayISO();
   const counts: Partial<Record<Section, number>> = {
