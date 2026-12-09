@@ -91,26 +91,24 @@ export default function Home() {
 
       <div className="about reveal">
         <p>
-          I&apos;m <b>Daniel Ripper Vitorino</b>, a fullstack developer based in
-          Americana, São Paulo, Brazil. For the past four years I&apos;ve built{" "}
-          <b>websites and custom systems</b> end to end — from requirements
-          gathering to post-go-live support — with <b>React</b>, <b>Next.js</b>,{" "}
-          <b>Node.js</b>, <b>Nest.js</b> and <b>TypeScript</b>.
+          I&apos;m <b>Daniel Ripper Vitorino</b>, a fullstack developer in
+          Americana, São Paulo. I&apos;ve spent four years building software
+          for companies — two of them inside <b>Hyundai Autoever</b>, the rest
+          at <b>Hybriun</b> — and today I also build websites and custom
+          systems for businesses directly, like the storefront and counter
+          system for <b>Açougue MABI</b>.
         </p>
         <p>
-          I care about software that <em>stays</em> shipped. A reusable
-          component layer I designed cut delivery time on new interfaces by
-          around <b>30%</b>, and I&apos;ve carried production work in
-          environments with structured QA, code review and Git Flow as the norm
-          — including two years inside a global automotive group, Hyundai
-          Autoever, and ongoing work at Hybriun.
+          Working with me, you talk to the person writing the code. I take a
+          project from the first conversation about what it needs to do,
+          through building it, to fixing what comes up after it goes live —
+          and I explain technical decisions in plain language.
         </p>
         <p>
-          Today I also take on <b>independent projects</b>{" "}— building websites
-          and custom systems for businesses — working remotely as a contractor
-          (PJ), in GMT-3 with overlap with US Eastern hours. I&apos;m open to{" "}
-          <b>remote roles and freelance work</b>{" "}alike, and finishing my
-          Bachelor&apos;s in Computer Science at Faculdade de Americana (FAM).
+          I&apos;m open to <b>remote roles</b> and <b>freelance projects</b>,
+          working as a contractor (PJ) in GMT-3, with overlap with US Eastern
+          hours. I&apos;m finishing my Bachelor&apos;s in Computer Science at
+          Faculdade de Americana (FAM).
         </p>
       </div>
 

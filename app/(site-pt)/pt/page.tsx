@@ -94,26 +94,23 @@ export default function HomePt() {
       <div className="about reveal">
         <p>
           Sou <b>Daniel Ripper Vitorino</b>, desenvolvedor fullstack em
-          Americana, interior de São Paulo. Há quatro anos construo{" "}
-          <b>sites e sistemas sob medida</b> de ponta a ponta — do levantamento
-          de requisitos ao suporte depois que o sistema entra no ar — com{" "}
-          <b>React</b>, <b>Next.js</b>, <b>Node.js</b>, <b>Nest.js</b> e{" "}
-          <b>TypeScript</b>.
+          Americana, interior de São Paulo. Há quatro anos construo software
+          para empresas — dois deles dentro da <b>Hyundai Autoever</b>, o resto
+          na <b>Hybriun</b> — e hoje também crio sites e sistemas sob medida
+          direto para negócios, como o site e o sistema de balcão do{" "}
+          <b>Açougue MABI</b>.
         </p>
         <p>
-          Me importo com software que <em>continua</em> funcionando depois da
-          entrega. Uma camada de componentes reutilizáveis que desenhei reduziu
-          em cerca de <b>30%</b> o tempo de entrega de novas telas, e levo
-          trabalho para produção em ambientes com QA estruturado, code review e
-          Git Flow como padrão — incluindo dois anos dentro de um grupo
-          automotivo global, a Hyundai Autoever, e o trabalho atual na Hybriun.
+          Trabalhando comigo, você fala com quem escreve o código. Acompanho o
+          projeto da primeira conversa sobre o que ele precisa fazer, passando
+          pelo desenvolvimento, até corrigir o que aparecer depois que ele
+          entra no ar — e explico as decisões técnicas em linguagem simples.
         </p>
         <p>
-          Hoje também atendo <b>projetos independentes</b>{" "}— sites e sistemas
-          para empresas de Americana e de qualquer lugar do Brasil — trabalhando
-          como PJ, de forma remota. Estou aberto tanto a{" "}
-          <b>vagas remotas quanto a projetos freelance</b>, e concluindo o
-          bacharelado em Ciência da Computação na Faculdade de Americana (FAM).
+          Estou aberto a <b>vagas remotas</b> e <b>projetos freelance</b>,
+          trabalhando como PJ, de Americana para qualquer lugar do Brasil. Estou
+          concluindo o bacharelado em Ciência da Computação na Faculdade de
+          Americana (FAM).
         </p>
       </div>
 
