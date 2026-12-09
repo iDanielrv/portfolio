@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Daniel Ripper Vitorino", url: SITE }],
   creator: "Daniel Ripper Vitorino",
-  // /labs e /design redefinem `alternates` inteiro, então o hreflang só vale para a home
+  // /labs redefine `alternates` inteiro, então o hreflang só vale para a home
   alternates: {
     canonical: "/",
     languages: { en: "/", "pt-BR": "/pt", "x-default": "/" },
