@@ -1,94 +1,100 @@
 "use client";
 
 import { useState } from "react";
-import type { Note } from "../lib/types";
+import type { Note, Setter } from "../lib/types";
+import { Empty, SectionHead } from "./ui";
 
-export function NotesSection({
-  notes,
-  setNotes,
-}: {
-  notes: Note[];
-  setNotes: (n: Note[] | ((prev: Note[]) => Note[])) => void;
-}) {
-  const [selectedId, setSelectedId] = useState<string | null>(notes[0]?.id ?? null);
+export function NotesSection({ notes, setNotes }: { notes: Note[]; setNotes: Setter<Note[]> }) {
+  // mais recente primeiro: a data mostrada na lista agora explica a ordem
+  const sorted = [...notes].sort((a, b) => b.updatedAt - a.updatedAt);
+  const [selectedId, setSelectedId] = useState<string | null>(sorted[0]?.id ?? null);
   const selected = notes.find((n) => n.id === selectedId) ?? null;
 
   const addNote = () => {
-    const note: Note = { id: crypto.randomUUID(), title: "Nova nota", content: "", updatedAt: Date.now() };
+    const note: Note = { id: crypto.randomUUID(), title: "", content: "", updatedAt: Date.now() };
     setNotes((prev) => [note, ...prev]);
     setSelectedId(note.id);
   };
 
-  const updateSelected = (patch: Partial<Note>) => {
+  const update = (patch: Partial<Note>) => {
     if (!selected) return;
     setNotes((prev) => prev.map((n) => (n.id === selected.id ? { ...n, ...patch, updatedAt: Date.now() } : n)));
   };
 
   const remove = (id: string) => {
+    // ao excluir, abre a nota seguinte em vez de deixar o editor vazio
+    const idx = sorted.findIndex((n) => n.id === id);
+    const next = sorted[idx + 1] ?? sorted[idx - 1] ?? null;
     setNotes((prev) => prev.filter((n) => n.id !== id));
-    if (selectedId === id) setSelectedId(null);
+    setSelectedId(next?.id ?? null);
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-1">
-        <h2 className="text-2xl font-bold text-[#e5e7eb]">Notas</h2>
-        <button
-          onClick={addNote}
-          className="bg-[#10b981] text-[#062018] font-semibold px-4 py-2 rounded-lg text-sm hover:bg-[#34d399] transition-colors"
-        >
-          + Nova nota
-        </button>
-      </div>
-      <p className="text-[#9ca3af] text-sm mb-6">Ideias, combinados e lembretes do negócio.</p>
+    <>
+      <SectionHead
+        title="Notas"
+        description="Ideias, combinados e lembretes do negócio."
+        action={
+          <button type="button" className="mg-btn" onClick={addNote}>
+            Nova nota
+          </button>
+        }
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-        <ul className="space-y-2">
-          {notes.map((n) => (
-            <li key={n.id}>
-              <button
-                onClick={() => setSelectedId(n.id)}
-                className={`w-full text-left px-4 py-3 rounded-lg border text-sm transition-colors ${
-                  selectedId === n.id
-                    ? "bg-[#10b981]/15 border-[#10b981]/30 text-[#e5e7eb]"
-                    : "bg-[#14171b] border-[#23272d] text-[#9ca3af] hover:text-[#e5e7eb]"
-                }`}
-              >
-                <p className="font-medium truncate">{n.title || "Sem título"}</p>
-                <p className="text-xs text-[#6b7280] mt-1">{new Date(n.updatedAt).toLocaleDateString("pt-BR")}</p>
-              </button>
-            </li>
-          ))}
-          {notes.length === 0 && <p className="text-sm text-[#6b7280] px-1">Nenhuma nota ainda.</p>}
-        </ul>
-
-        <div className="bg-[#14171b] border border-[#23272d] rounded-xl p-5">
-          {selected ? (
-            <>
-              <div className="flex items-center gap-2 mb-3">
-                <input
-                  value={selected.title}
-                  onChange={(e) => updateSelected({ title: e.target.value })}
-                  className="flex-1 bg-transparent text-lg font-bold text-[#e5e7eb] outline-none"
-                  placeholder="Título"
-                />
-                <button onClick={() => remove(selected.id)} className="text-[#6b7280] hover:text-[#f87171] text-xs">
-                  excluir
-                </button>
-              </div>
-              <textarea
-                value={selected.content}
-                onChange={(e) => updateSelected({ content: e.target.value })}
-                rows={12}
-                placeholder="Escreva aqui..."
-                className="w-full bg-transparent text-sm text-[#e5e7eb] outline-none resize-none placeholder:text-[#6b7280]"
-              />
-            </>
-          ) : (
-            <p className="text-sm text-[#6b7280]">Selecione ou crie uma nota.</p>
-          )}
+      {notes.length === 0 ? (
+        <div className="mg-sheet">
+          <Empty>Nenhuma nota ainda. Use “Nova nota” para começar.</Empty>
         </div>
-      </div>
-    </div>
+      ) : (
+        <div className="mg-notes">
+          <ul className="mg-sheet mg-list" style={{ overflow: "hidden" }}>
+            {sorted.map((n) => (
+              <li key={n.id} style={{ padding: 0, display: "block" }}>
+                <button
+                  type="button"
+                  className="mg-note-item"
+                  aria-current={selectedId === n.id ? "true" : undefined}
+                  onClick={() => setSelectedId(n.id)}
+                >
+                  <span className="mg-note-title">{n.title || "Sem título"}</span>
+                  <small>{new Date(n.updatedAt).toLocaleDateString("pt-BR")}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mg-sheet mg-editor">
+            {selected ? (
+              <>
+                <input
+                  className="mg-editor-title"
+                  value={selected.title}
+                  onChange={(e) => update({ title: e.target.value })}
+                  placeholder="Título"
+                  aria-label="Título da nota"
+                />
+                <textarea
+                  value={selected.content}
+                  onChange={(e) => update({ content: e.target.value })}
+                  placeholder="Escreva aqui…"
+                  aria-label="Texto da nota"
+                />
+                <div className="mg-editor-bar">
+                  <span>
+                    Salva automaticamente ·{" "}
+                    {new Date(selected.updatedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+                  </span>
+                  <button type="button" className="mg-link" onClick={() => remove(selected.id)}>
+                    Excluir nota
+                  </button>
+                </div>
+              </>
+            ) : (
+              <Empty>Escolha uma nota na lista.</Empty>
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

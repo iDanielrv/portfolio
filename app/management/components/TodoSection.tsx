@@ -1,15 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { Todo } from "../lib/types";
+import type { Setter, Todo } from "../lib/types";
+import { AddForm, Empty, RemoveButton, SectionHead } from "./ui";
 
-export function TodoSection({
-  todos,
-  setTodos,
-}: {
-  todos: Todo[];
-  setTodos: (t: Todo[] | ((prev: Todo[]) => Todo[])) => void;
-}) {
+export function TodoSection({ todos, setTodos }: { todos: Todo[]; setTodos: Setter<Todo[]> }) {
   const [text, setText] = useState("");
 
   const add = () => {
@@ -18,71 +13,62 @@ export function TodoSection({
     setTodos((prev) => [{ id: crypto.randomUUID(), text: trimmed, done: false, createdAt: Date.now() }, ...prev]);
     setText("");
   };
-
   const toggle = (id: string) => setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
   const remove = (id: string) => setTodos((prev) => prev.filter((t) => t.id !== id));
+  const clearDone = () => setTodos((prev) => prev.filter((t) => !t.done));
 
   const pending = todos.filter((t) => !t.done);
   const done = todos.filter((t) => t.done);
 
-  return (
-    <div>
-      <h2 className="text-2xl font-bold text-[#e5e7eb] mb-1">Afazeres</h2>
-      <p className="text-[#9ca3af] text-sm mb-6">Tarefas do dia a dia da empresa.</p>
+  const item = (t: Todo) => (
+    <li key={t.id}>
+      {/* o texto faz parte do rótulo: clicar nele também marca a tarefa */}
+      <label className={`mg-check ${t.done ? "is-done" : ""}`}>
+        <input type="checkbox" checked={t.done} onChange={() => toggle(t.id)} />
+        <span>{t.text}</span>
+      </label>
+      <RemoveButton what={t.text} onClick={() => remove(t.id)} />
+    </li>
+  );
 
-      <div className="flex gap-2 mb-6">
+  return (
+    <>
+      <SectionHead title="Afazeres" description="Tarefas do dia a dia da empresa." />
+
+      <AddForm onSubmit={add} label="Adicionar">
         <input
+          className="mg-input"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && add()}
-          placeholder="Nova tarefa..."
-          className="flex-1 bg-[#14171b] border border-[#23272d] rounded-lg px-4 py-2.5 text-sm text-[#e5e7eb] placeholder:text-[#6b7280] outline-none focus:border-[#10b981]/50"
+          placeholder="O que precisa ser feito?"
+          aria-label="Nova tarefa"
         />
-        <button
-          onClick={add}
-          className="bg-[#10b981] text-[#062018] font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-[#34d399] transition-colors"
-        >
-          Adicionar
-        </button>
-      </div>
+      </AddForm>
 
-      <div className="space-y-6">
-        <div>
-          <p className="text-xs uppercase tracking-wide text-[#6b7280] font-mono mb-2">Pendentes ({pending.length})</p>
-          <ul className="space-y-2">
-            {pending.map((t) => (
-              <li key={t.id} className="flex items-center gap-3 bg-[#14171b] border border-[#23272d] rounded-lg px-4 py-3">
-                <input type="checkbox" checked={t.done} onChange={() => toggle(t.id)} className="accent-[#10b981] w-4 h-4" />
-                <span className="flex-1 text-sm text-[#e5e7eb]">{t.text}</span>
-                <button onClick={() => remove(t.id)} className="text-[#6b7280] hover:text-[#f87171] text-xs">
-                  remover
-                </button>
-              </li>
-            ))}
-            {pending.length === 0 && <p className="text-sm text-[#6b7280]">Nada pendente.</p>}
-          </ul>
+      <div className="mg-group">
+        <h2>
+          Pendentes <span className="num">({pending.length})</span>
+        </h2>
+        <div className="mg-sheet">
+          {pending.length ? <ul className="mg-list">{pending.map(item)}</ul> : <Empty>Nada pendente.</Empty>}
         </div>
-
-        {done.length > 0 && (
-          <div>
-            <p className="text-xs uppercase tracking-wide text-[#6b7280] font-mono mb-2">Concluídos ({done.length})</p>
-            <ul className="space-y-2">
-              {done.map((t) => (
-                <li
-                  key={t.id}
-                  className="flex items-center gap-3 bg-[#14171b]/50 border border-[#23272d] rounded-lg px-4 py-3"
-                >
-                  <input type="checkbox" checked={t.done} onChange={() => toggle(t.id)} className="accent-[#10b981] w-4 h-4" />
-                  <span className="flex-1 text-sm text-[#6b7280] line-through">{t.text}</span>
-                  <button onClick={() => remove(t.id)} className="text-[#6b7280] hover:text-[#f87171] text-xs">
-                    remover
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
-    </div>
+
+      {done.length > 0 && (
+        <div className="mg-group">
+          <div className="mg-block-head">
+            <h2>
+              Concluídos <span className="num">({done.length})</span>
+            </h2>
+            <button type="button" className="mg-link" onClick={clearDone}>
+              Limpar concluídos
+            </button>
+          </div>
+          <div className="mg-sheet">
+            <ul className="mg-list">{done.map(item)}</ul>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
