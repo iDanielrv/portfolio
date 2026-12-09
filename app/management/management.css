@@ -1,9 +1,364 @@
-body {
-  background-color: #0b0d10;
-  color: #e5e7eb;
+/*
+ * Painel de gestão — "caderno de trabalho".
+ * Papel cinza-azulado, folhas brancas, tinta grafite e uma caneta azul como
+ * único acento. Verde e vermelho só para entrada e saída de dinheiro.
+ * Tudo fica sob .mg para não vazar para o resto do site.
+ */
+.mg {
+  --paper: #eceff3;
+  --sheet: #ffffff;
+  --ink: #1c2230;
+  --ink-2: #556070;
+  --ink-3: #7c8696;
+  --rule: #d6dce4;
+  --pen: #2443c8;
+  --pen-soft: #e6eaf9;
+  --in: #1e7a4f;
+  --out: #b23a30;
+
+  min-height: 100vh;
+  display: flex;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mg), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mg *:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+.mg .num { font-variant-numeric: tabular-nums; }
+
+/* ── barra lateral ── */
+.mg-rail {
+  width: 232px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 16px;
+  border-right: 1px solid var(--rule);
+}
+.mg-company {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mg-company:hover { border-color: var(--rule); }
+.mg-company:focus { background: var(--sheet); border-color: var(--pen); outline: none; }
+.mg-company-hint {
+  margin: 2px 8px 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.mg-nav { display: flex; flex-direction: column; gap: 2px; }
+.mg-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.mg-nav a:hover { color: var(--ink); background: rgba(28, 34, 48, 0.05); }
+.mg-nav a[aria-current="page"] {
+  color: var(--pen);
+  background: var(--pen-soft);
+  font-weight: 700;
+}
+.mg-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  font-size: 12px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.mg-rail-foot {
+  margin-top: auto;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--ink-3);
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-  opacity: 0.6;
+/* ── área principal ── */
+.mg-main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 48px 64px;
 }
+.mg-page { max-width: 880px; margin: 0 auto; }
+.mg-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.mg-head h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; }
+.mg-head p { margin: 4px 0 0; color: var(--ink-2); }
+
+.mg-sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+/* ── formulários ── */
+.mg-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.mg-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 9px 12px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+}
+.mg-input::placeholder { color: var(--ink-3); }
+.mg-input:focus { border-color: var(--pen); outline: none; box-shadow: 0 0 0 3px var(--pen-soft); }
+.mg-input--short { flex: 0 1 150px; }
+.mg-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--pen);
+  border-radius: 8px;
+  background: var(--pen);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mg-btn:hover { background: #1b36a8; }
+.mg-btn--quiet { background: var(--sheet); color: var(--pen); }
+.mg-btn--quiet:hover { background: var(--pen-soft); }
+.mg-link {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mg-link:hover { color: var(--out); text-decoration: underline; }
+.mg-link:disabled { visibility: hidden; }
+.mg-link--move:hover { color: var(--pen); }
+
+/* ── listas ── */
+.mg-list { margin: 0; padding: 0; list-style: none; }
+.mg-list > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+}
+.mg-list > li:first-child { border-top: 0; }
+.mg-group { margin-bottom: 24px; }
+.mg-group h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.mg-empty { padding: 16px; color: var(--ink-3); }
+
+/* afazeres */
+.mg-check { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+.mg-check input { width: 18px; height: 18px; accent-color: var(--pen); }
+.mg-check.is-done span { color: var(--ink-3); text-decoration: line-through; }
+
+/* datas (calendário e financeiro) */
+.mg-date {
+  flex-shrink: 0;
+  width: 72px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.mg-date b { display: block; font-size: 17px; color: var(--ink); }
+.mg-grow { flex: 1; min-width: 0; }
+
+/* financeiro */
+.mg-totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 24px;
+}
+.mg-totals div { padding: 16px 20px; border-left: 1px solid var(--rule); }
+.mg-totals div:first-child { border-left: 0; }
+.mg-totals span { font-size: 13px; color: var(--ink-2); }
+.mg-totals strong { display: block; margin-top: 2px; font-size: 22px; }
+.mg-in { color: var(--in); }
+.mg-out { color: var(--out); }
+.mg-amount { font-weight: 700; white-space: nowrap; }
+
+/* notas */
+.mg-notes { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: start; }
+.mg-note-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+li:first-child > .mg-note-item { border-top: 0; }
+.mg-note-item:hover { background: var(--paper); }
+.mg-note-item[aria-current="true"] { background: var(--pen-soft); }
+.mg-note-item small { display: block; color: var(--ink-3); font-size: 12px; }
+.mg-note-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.mg-editor { padding: 20px 24px; }
+.mg-editor-title {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+}
+.mg-editor textarea {
+  width: 100%;
+  min-height: 320px;
+  margin-top: 8px;
+  border: 0;
+  resize: vertical;
+  background: none;
+  font: inherit;
+  line-height: 1.65;
+  color: var(--ink);
+  outline: none;
+}
+.mg-editor-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* kanban */
+.mg-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.mg-col { padding: 12px; background: rgba(255, 255, 255, 0.5); border: 1px solid var(--rule); border-radius: 10px; }
+.mg-col h2 { margin: 0 4px 10px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.mg-card {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.mg-card p { margin: 0 0 6px; }
+.mg-card-actions { display: flex; justify-content: space-between; }
+.mg-col-empty { margin: 0 4px; font-size: 13px; color: var(--ink-3); }
+
+/* metas: o próprio controle deslizante é a barra de progresso */
+.mg-goal { padding: 16px 20px; }
+.mg-goal-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.mg-goal-top strong { flex: 1; }
+.mg-goal-pct { font-weight: 700; color: var(--pen); }
+.mg-range {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--pen) var(--p), var(--rule) var(--p));
+  cursor: pointer;
+}
+.mg-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 2px solid var(--pen);
+}
+.mg-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 2px solid var(--pen);
+}
+
+/* ── resumo: página de agenda ── */
+.mg-today { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+.mg-today span { font-size: 17px; color: var(--ink-2); }
+.mg-today h1 { margin: 0; font-size: clamp(36px, 5vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; }
+.mg-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mg-block { padding: 18px 20px; }
+.mg-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.mg-block-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.mg-block-head a { font-size: 13px; color: var(--pen); }
+.mg-big { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.mg-sub { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+.mg-mini { margin: 0; padding: 0; list-style: none; }
+.mg-mini li { padding: 6px 0; border-top: 1px solid var(--rule); }
+.mg-mini li:first-child { border-top: 0; }
+.mg-bar { height: 6px; margin-top: 4px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.mg-bar i { display: block; height: 100%; background: var(--pen); }
+
+/* ── celular ── */
+@media (max-width: 860px) {
+  .mg { flex-direction: column; }
+  .mg-rail {
+    width: auto;
+    height: auto;
+    position: sticky;
+    z-index: 1;
+    padding: 12px 16px;
+    gap: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .mg-company-hint, .mg-rail-foot { display: none; }
+  .mg-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .mg-nav::-webkit-scrollbar { display: none; }
+  .mg-nav a { flex-shrink: 0; gap: 8px; }
+  .mg-main { padding: 24px 16px 48px; }
+  .mg-overview, .mg-board, .mg-notes { grid-template-columns: 1fr; }
+  .mg-totals div { padding: 12px; }
+  .mg-totals strong { font-size: 15px; }
+  .mg-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mg-nav a, .mg-btn, .mg-input { transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+}
+
+input[type="date"].mg-input { flex: 0 1 170px; }

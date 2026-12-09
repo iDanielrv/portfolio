@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./management.css";
 import { useLocalStorage } from "./lib/useLocalStorage";
+import { todayISO } from "./lib/format";
 import type { Section, Todo, Note, KanbanCard, CalendarEvent, FinanceEntry, Goal } from "./lib/types";
-import { Sidebar } from "./components/Sidebar";
+import { NAV, Sidebar } from "./components/Sidebar";
 import { DashboardSection } from "./components/DashboardSection";
 import { TodoSection } from "./components/TodoSection";
 import { NotesSection } from "./components/NotesSection";
@@ -13,36 +14,62 @@ import { CalendarSection } from "./components/CalendarSection";
 import { FinanceSection } from "./components/FinanceSection";
 import { GoalsSection } from "./components/GoalsSection";
 
-export default function GestaoPage() {
+/** A seção vive no endereço (#financeiro): recarregar a página ou voltar no navegador mantém o lugar. */
+function useHashSection(): Section {
   const [section, setSection] = useState<Section>("dashboard");
-  const [companyName, setCompanyName] = useLocalStorage<string>("gestao:company", "Nossa Empresa");
-  const [todos, setTodos] = useLocalStorage<Todo[]>("gestao:todos", []);
-  const [notes, setNotes] = useLocalStorage<Note[]>("gestao:notes", []);
-  const [cards, setCards] = useLocalStorage<KanbanCard[]>("gestao:kanban", []);
-  const [events, setEvents] = useLocalStorage<CalendarEvent[]>("gestao:events", []);
-  const [finance, setFinance] = useLocalStorage<FinanceEntry[]>("gestao:finance", []);
-  const [goals, setGoals] = useLocalStorage<Goal[]>("gestao:goals", []);
+  useEffect(() => {
+    const sync = () => {
+      const slug = window.location.hash.slice(1);
+      setSection(NAV.find((n) => n.slug === slug)?.id ?? "dashboard");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return section;
+}
+
+export default function GestaoPage() {
+  const section = useHashSection();
+  const [companyName, setCompanyName, r1] = useLocalStorage<string>("gestao:company", "Nossa Empresa");
+  const [todos, setTodos, r2] = useLocalStorage<Todo[]>("gestao:todos", []);
+  const [notes, setNotes, r3] = useLocalStorage<Note[]>("gestao:notes", []);
+  const [cards, setCards, r4] = useLocalStorage<KanbanCard[]>("gestao:kanban", []);
+  const [events, setEvents, r5] = useLocalStorage<CalendarEvent[]>("gestao:events", []);
+  const [finance, setFinance, r6] = useLocalStorage<FinanceEntry[]>("gestao:finance", []);
+  const [goals, setGoals, r7] = useLocalStorage<Goal[]>("gestao:goals", []);
+  const ready = r1 && r2 && r3 && r4 && r5 && r6 && r7;
+
+  const today = todayISO();
+  const counts: Partial<Record<Section, number>> = {
+    todos: todos.filter((t) => !t.done).length,
+    kanban: cards.filter((c) => c.column === "doing").length,
+    calendar: events.filter((e) => e.date >= today).length,
+  };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#0b0d10]">
-      <Sidebar active={section} onChange={setSection} companyName={companyName} onCompanyNameChange={setCompanyName} />
-      <main className="flex-1 px-4 sm:px-8 py-8 max-w-5xl">
-        <div className="md:hidden mb-6">
-          <input
-            value={companyName}
-            onChange={(e) => setCompanyName(e.target.value)}
-            className="bg-transparent text-lg font-bold text-[#e5e7eb] outline-none w-full"
-          />
-        </div>
-        {section === "dashboard" && (
-          <DashboardSection todos={todos} notes={notes} finance={finance} events={events} goals={goals} />
+    <div className="mg">
+      <Sidebar
+        active={section}
+        counts={counts}
+        companyName={companyName}
+        onCompanyNameChange={setCompanyName}
+      />
+      <main className="mg-main">
+        {/* até ler o localStorage, nada aparece: evita piscar zeros antes dos dados reais */}
+        {ready && (
+          <div className="mg-page">
+            {section === "dashboard" && (
+              <DashboardSection todos={todos} cards={cards} finance={finance} events={events} goals={goals} />
+            )}
+            {section === "todos" && <TodoSection todos={todos} setTodos={setTodos} />}
+            {section === "notes" && <NotesSection notes={notes} setNotes={setNotes} />}
+            {section === "kanban" && <KanbanSection cards={cards} setCards={setCards} />}
+            {section === "calendar" && <CalendarSection events={events} setEvents={setEvents} />}
+            {section === "finance" && <FinanceSection entries={finance} setEntries={setFinance} />}
+            {section === "goals" && <GoalsSection goals={goals} setGoals={setGoals} />}
+          </div>
         )}
-        {section === "todos" && <TodoSection todos={todos} setTodos={setTodos} />}
-        {section === "notes" && <NotesSection notes={notes} setNotes={setNotes} />}
-        {section === "kanban" && <KanbanSection cards={cards} setCards={setCards} />}
-        {section === "calendar" && <CalendarSection events={events} setEvents={setEvents} />}
-        {section === "finance" && <FinanceSection entries={finance} setEntries={setFinance} />}
-        {section === "goals" && <GoalsSection goals={goals} setGoals={setGoals} />}
       </main>
     </div>
   );

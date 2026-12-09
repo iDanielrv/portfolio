@@ -1,75 +1,80 @@
 "use client";
 
 import { useState } from "react";
-import type { CalendarEvent } from "../lib/types";
+import { formatDate, todayISO } from "../lib/format";
+import type { CalendarEvent, Setter } from "../lib/types";
+import { AddForm, Empty, RemoveButton, SectionHead } from "./ui";
 
 export function CalendarSection({
   events,
   setEvents,
 }: {
   events: CalendarEvent[];
-  setEvents: (e: CalendarEvent[] | ((prev: CalendarEvent[]) => CalendarEvent[])) => void;
+  setEvents: Setter<CalendarEvent[]>;
 }) {
+  const today = todayISO();
   const [title, setTitle] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(today);
 
   const add = () => {
     if (!title.trim() || !date) return;
     setEvents((prev) => [...prev, { id: crypto.randomUUID(), title: title.trim(), date }]);
     setTitle("");
-    setDate("");
   };
-
   const remove = (id: string) => setEvents((prev) => prev.filter((e) => e.id !== id));
 
-  const today = new Date().toISOString().slice(0, 10);
   const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = sorted.filter((e) => e.date >= today);
+  // passados: o mais recente primeiro
+  const past = sorted.filter((e) => e.date < today).reverse();
+
+  const item = (e: CalendarEvent) => (
+    <li key={e.id}>
+      <div className="mg-date num">
+        <b>{e.date === today ? "Hoje" : formatDate(e.date, { day: "2-digit", month: "2-digit" })}</b>
+        {formatDate(e.date, { weekday: "short" })}
+      </div>
+      <span className="mg-grow">{e.title}</span>
+      <RemoveButton what={e.title} onClick={() => remove(e.id)} />
+    </li>
+  );
 
   return (
-    <div>
-      <h2 className="text-2xl font-bold text-[#e5e7eb] mb-1">Calendário</h2>
-      <p className="text-[#9ca3af] text-sm mb-6">Datas e compromissos importantes.</p>
+    <>
+      <SectionHead title="Calendário" description="Datas e compromissos importantes." />
 
-      <div className="flex flex-col sm:flex-row gap-2 mb-6">
+      <AddForm onSubmit={add} label="Adicionar">
         <input
+          className="mg-input"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Evento..."
-          className="flex-1 bg-[#14171b] border border-[#23272d] rounded-lg px-4 py-2.5 text-sm text-[#e5e7eb] placeholder:text-[#6b7280] outline-none focus:border-[#10b981]/50"
+          placeholder="Compromisso…"
+          aria-label="Compromisso"
         />
         <input
           type="date"
+          className="mg-input"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="bg-[#14171b] border border-[#23272d] rounded-lg px-4 py-2.5 text-sm text-[#e5e7eb] outline-none focus:border-[#10b981]/50"
+          aria-label="Data"
         />
-        <button
-          onClick={add}
-          className="bg-[#10b981] text-[#062018] font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-[#34d399] transition-colors"
-        >
-          Adicionar
-        </button>
+      </AddForm>
+
+      <div className="mg-group">
+        <h2>Próximos</h2>
+        <div className="mg-sheet">
+          {upcoming.length ? <ul className="mg-list">{upcoming.map(item)}</ul> : <Empty>Nada agendado.</Empty>}
+        </div>
       </div>
 
-      <ul className="space-y-2">
-        {sorted.map((e) => (
-          <li
-            key={e.id}
-            className={`flex items-center gap-4 bg-[#14171b] border border-[#23272d] rounded-lg px-4 py-3 ${
-              e.date < today ? "opacity-50" : ""
-            }`}
-          >
-            <div className="bg-[#0b0d10] border border-[#23272d] rounded-lg px-3 py-1.5 text-xs font-mono text-[#34d399] shrink-0">
-              {new Date(e.date + "T00:00:00").toLocaleDateString("pt-BR")}
-            </div>
-            <span className="flex-1 text-sm text-[#e5e7eb]">{e.title}</span>
-            <button onClick={() => remove(e.id)} className="text-[#6b7280] hover:text-[#f87171] text-xs">
-              remover
-            </button>
-          </li>
-        ))}
-        {sorted.length === 0 && <p className="text-sm text-[#6b7280]">Nenhum evento agendado.</p>}
-      </ul>
-    </div>
+      {past.length > 0 && (
+        <div className="mg-group">
+          <h2>Já passaram</h2>
+          <div className="mg-sheet">
+            <ul className="mg-list">{past.map(item)}</ul>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

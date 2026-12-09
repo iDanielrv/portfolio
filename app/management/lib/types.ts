@@ -1,4 +1,9 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export type Section = "dashboard" | "todos" | "notes" | "kanban" | "calendar" | "finance" | "goals";
+
+/** Setter aceito por todas as seções (o do useLocalStorage tem esta forma). */
+export type Setter<T> = Dispatch<SetStateAction<T>>;
 
 export type Todo = {
   id: string;
@@ -25,6 +30,7 @@ export type KanbanCard = {
 export type CalendarEvent = {
   id: string;
   title: string;
+  /** AAAA-MM-DD, data local */
   date: string;
 };
 
@@ -33,6 +39,7 @@ export type FinanceEntry = {
   description: string;
   amount: number;
   type: "income" | "expense";
+  /** AAAA-MM-DD, data local */
   date: string;
 };
 

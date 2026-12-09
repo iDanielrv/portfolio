@@ -1,53 +1,119 @@
-import type { Todo, Note, FinanceEntry, CalendarEvent, Goal } from "../lib/types";
+import { formatBRL, formatDate, todayISO } from "../lib/format";
+import type { CalendarEvent, FinanceEntry, Goal, KanbanCard, Todo } from "../lib/types";
 
 export function DashboardSection({
   todos,
-  notes,
+  cards,
   finance,
   events,
   goals,
 }: {
   todos: Todo[];
-  notes: Note[];
+  cards: KanbanCard[];
   finance: FinanceEntry[];
   events: CalendarEvent[];
   goals: Goal[];
 }) {
-  const pendingTodos = todos.filter((t) => !t.done).length;
-  const balance = finance.reduce((sum, e) => sum + (e.type === "income" ? e.amount : -e.amount), 0);
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const avgProgress = goals.length ? Math.round(goals.reduce((s, g) => s + g.progress, 0) / goals.length) : 0;
+  const today = todayISO();
+  const now = new Date();
+  const weekday = now.toLocaleDateString("pt-BR", { weekday: "long" });
+  const dayMonth = now.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 
-  const cards = [
-    { label: "Afazeres pendentes", value: pendingTodos, hint: `${todos.length} no total` },
-    { label: "Notas salvas", value: notes.length, hint: "anotações rápidas" },
-    {
-      label: "Saldo",
-      value: balance.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
-      hint: `${finance.length} lançamentos`,
-    },
-    {
-      label: "Próximo evento",
-      value: upcoming ? upcoming.title : "—",
-      hint: upcoming ? new Date(upcoming.date + "T00:00:00").toLocaleDateString("pt-BR") : "nada agendado",
-    },
-    { label: "Progresso médio das metas", value: `${avgProgress}%`, hint: `${goals.length} metas ativas` },
-  ];
+  const pending = todos.filter((t) => !t.done);
+  const doing = cards.filter((c) => c.column === "doing");
+  const income = finance.filter((e) => e.type === "income").reduce((s, e) => s + e.amount, 0);
+  const expense = finance.filter((e) => e.type === "expense").reduce((s, e) => s + e.amount, 0);
+  const upcoming = events
+    .filter((e) => e.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 3);
+  const openGoals = goals.filter((g) => g.progress < 100);
 
   return (
-    <div>
-      <h2 className="text-2xl font-bold text-[#e5e7eb] mb-1">Resumo</h2>
-      <p className="text-[#9ca3af] text-sm mb-6">Visão geral do negócio de vocês dois.</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cards.map((c) => (
-          <div key={c.label} className="bg-[#14171b] border border-[#23272d] rounded-xl p-5">
-            <p className="text-xs uppercase tracking-wide text-[#6b7280] font-mono">{c.label}</p>
-            <p className="text-2xl font-bold text-[#e5e7eb] mt-2">{c.value}</p>
-            <p className="text-xs text-[#9ca3af] mt-1">{c.hint}</p>
+    <>
+      <header className="mg-today">
+        <span>{weekday}</span>
+        <h1>{dayMonth}</h1>
+      </header>
+
+      <div className="mg-overview">
+        <section className="mg-sheet mg-block" aria-labelledby="ov-saldo">
+          <div className="mg-block-head">
+            <h2 id="ov-saldo">Saldo</h2>
+            <a href="#financeiro">Financeiro</a>
           </div>
-        ))}
+          <p className={`mg-big num ${income - expense < 0 ? "mg-out" : ""}`}>{formatBRL(income - expense)}</p>
+          <p className="mg-sub num">
+            <span className="mg-in">{formatBRL(income)}</span> de entradas,{" "}
+            <span className="mg-out">{formatBRL(expense)}</span> de saídas
+          </p>
+        </section>
+
+        <section className="mg-sheet mg-block" aria-labelledby="ov-agenda">
+          <div className="mg-block-head">
+            <h2 id="ov-agenda">Próximos compromissos</h2>
+            <a href="#calendario">Calendário</a>
+          </div>
+          {upcoming.length ? (
+            <ul className="mg-mini">
+              {upcoming.map((e) => (
+                <li key={e.id}>
+                  <b className="num">{e.date === today ? "Hoje" : formatDate(e.date, { day: "2-digit", month: "2-digit" })}</b>{" "}
+                  {e.title}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mg-sub">Nada agendado. Adicione datas no calendário.</p>
+          )}
+        </section>
+
+        <section className="mg-sheet mg-block" aria-labelledby="ov-tarefas">
+          <div className="mg-block-head">
+            <h2 id="ov-tarefas">
+              Afazeres pendentes <span className="num">({pending.length})</span>
+            </h2>
+            <a href="#afazeres">Afazeres</a>
+          </div>
+          {pending.length ? (
+            <ul className="mg-mini">
+              {pending.slice(0, 4).map((t) => (
+                <li key={t.id}>{t.text}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mg-sub">Nada pendente.</p>
+          )}
+          {doing.length > 0 && (
+            <p className="mg-sub">
+              <a href="#kanban">
+                {doing.length} {doing.length === 1 ? "card" : "cards"} em andamento no kanban
+              </a>
+            </p>
+          )}
+        </section>
+
+        <section className="mg-sheet mg-block" aria-labelledby="ov-metas">
+          <div className="mg-block-head">
+            <h2 id="ov-metas">Metas em aberto</h2>
+            <a href="#metas">Metas</a>
+          </div>
+          {openGoals.length ? (
+            <ul className="mg-mini">
+              {openGoals.slice(0, 4).map((g) => (
+                <li key={g.id}>
+                  {g.title} <span className="num">· {g.progress}%</span>
+                  <div className="mg-bar" aria-hidden="true">
+                    <i style={{ width: `${g.progress}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mg-sub">{goals.length ? "Todas as metas foram concluídas." : "Nenhuma meta definida."}</p>
+          )}
+        </section>
       </div>
-    </div>
+    </>
   );
 }
