@@ -11,6 +11,7 @@
 ## Pages
 
 - [Portfolio](https://danielripper.com.br/): about, selected work, experience, skills and contact
+- [Portfólio em português](https://danielripper.com.br/pt): the same portfolio in Brazilian Portuguese — desenvolvedor fullstack e programador em Americana, SP
 - [Labs — storefront studies](https://danielripper.com.br/labs): gallery of landing pages for Brazilian local businesses; one is real client work (Açougue MABI), the others are self-directed studies of fictional businesses
 - [Açougue MABI](https://danielripper.com.br/mabi): live landing page for a real client, a premium-cuts butcher shop that takes orders on WhatsApp
 

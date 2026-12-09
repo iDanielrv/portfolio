@@ -1,15 +1,19 @@
 import Link from "next/link";
+import {
+  EMAIL,
+  GITHUB,
+  INSTAGRAM,
+  LINKEDIN,
+  PHONE_TEXT,
+  whatsappLink,
+} from "@/lib/contact";
 import { labs } from "@/lib/labs";
 import "./portfolio.css";
 
-const EMAIL = "danielrippervitorino@gmail.com";
-const PHONE_TEXT = "+55 (19) 98341-3233";
-const WHATSAPP = `https://wa.me/5519983413233?text=${encodeURIComponent(
+// a versão em português fica em app/(site-pt)/pt/page.tsx: mudou aqui, mude lá
+const WHATSAPP = whatsappLink(
   "Hi Daniel! I found your portfolio and would like to talk about a project.",
-)}`;
-const GITHUB = "https://github.com/iDanielrv";
-const LINKEDIN = "https://www.linkedin.com/in/daniel-ripperv";
-const INSTAGRAM = "https://instagram.com/dnripper";
+);
 
 export default function Home() {
   return (
@@ -33,6 +37,9 @@ export default function Home() {
             <a href="#contact">Contact</a>
           </li>
         </ul>
+        <Link className="bar-lang" href="/pt" hrefLang="pt-BR" lang="pt-BR">
+          Português
+        </Link>
       </header>
 
       {/* ── HERO ── */}
