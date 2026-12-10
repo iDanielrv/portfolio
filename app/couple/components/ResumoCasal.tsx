@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { formatBRL } from "@/app/couple/shared/format";
 import { currentMonth } from "@/app/couple/shared/goals";
@@ -40,7 +41,7 @@ export function ResumoCasal() {
               const tp = totais(todos.filter((l) => l.pessoa === p));
               return (
                 <tr key={p}>
-                  <td><a href={p === "a" ? "/couple/daniel" : "/couple/monique"} style={{ color: "var(--pen)", fontWeight: 700 }}>{NOMES[p]}</a></td>
+                  <td><Link href={p === "a" ? "/couple/daniel" : "/couple/monique"} style={{ color: "var(--pen)", fontWeight: 700 }}>{NOMES[p]}</Link></td>
                   <td className="r num mg-in">{formatBRL(tp.entrou)}</td>
                   <td className="r num mg-out">{formatBRL(tp.saiu)}</td>
                   <td className={`r num ${tp.saldo < 0 ? "mg-out" : ""}`}><strong>{formatBRL(tp.saldo)}</strong></td>

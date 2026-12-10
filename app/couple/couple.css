@@ -166,3 +166,7 @@
 .cs-dono--a, .cs-dono--b { background: var(--rule); color: var(--ink-2); }
 .mg-overview:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { .mg-overview:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr; } }
+
+/* O globals.css deixa o fundo preto no modo escuro do sistema; o MoDan é sempre claro.
+   Sem isto, a tela pisca preta enquanto carrega. */
+html:has(body.cs-body), body.cs-body { background: #eceff3; color-scheme: light; }

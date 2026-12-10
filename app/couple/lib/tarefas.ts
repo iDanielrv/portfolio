@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
+import { mudar, useRecurso } from "./cache";
 
 export type Dono = "a" | "b" | "casal";
 export type Tarefa = { id: string; dono: Dono; texto: string; feita: boolean; data: string | null; criadoEm: string; feitaEm: string | null };
@@ -11,34 +11,8 @@ export type Tarefa = { id: string; dono: Dono; texto: string; feita: boolean; da
  * Recarrega quando a aba volta ao foco: o que o outro mudou aparece sem F5.
  */
 export function useTarefas(dono?: Dono) {
-  const [tarefas, setTarefas] = useState<Tarefa[] | null>(null);
-  const [erro, setErro] = useState("");
-
-  const carregar = useCallback(async () => {
-    try {
-      setTarefas(await api<Tarefa[]>(`/tarefas${dono ? `?dono=${dono}` : ""}`));
-      setErro("");
-    } catch (e) {
-      setErro((e as Error).message);
-    }
-  }, [dono]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void carregar();
-    const onFocus = () => void carregar();
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
-  }, [carregar]);
-
-  const acao = async (fn: () => Promise<unknown>) => {
-    try {
-      await fn();
-      await carregar();
-    } catch (e) {
-      setErro((e as Error).message);
-    }
-  };
+  const path = `/tarefas${dono ? `?dono=${dono}` : ""}`;
+  const { dado: tarefas, erro, acao } = useRecurso<Tarefa[]>(path);
 
   return {
     tarefas,
@@ -47,11 +21,11 @@ export function useTarefas(dono?: Dono) {
       acao(() => api("/tarefas", { method: "POST", body: JSON.stringify({ dono: d, texto, data }) })),
     alternar: (t: Tarefa) => {
       // marca na hora e confirma com a API
-      setTarefas((l) => l?.map((x) => (x.id === t.id ? { ...x, feita: !x.feita } : x)) ?? l);
+      mudar<Tarefa[]>(path, (l) => l.map((x) => (x.id === t.id ? { ...x, feita: !x.feita } : x)));
       return acao(() => api(`/tarefas/${t.id}`, { method: "PATCH", body: JSON.stringify({ feita: !t.feita }) }));
     },
     remover: (id: string) => {
-      setTarefas((l) => l?.filter((x) => x.id !== id) ?? l);
+      mudar<Tarefa[]>(path, (l) => l.filter((x) => x.id !== id));
       return acao(() => api(`/tarefas/${id}`, { method: "DELETE" }));
     },
   };

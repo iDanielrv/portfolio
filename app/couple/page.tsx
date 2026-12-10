@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { formatDate, todayISO } from "@/app/couple/shared/format";
 import { sair } from "./lib/api";
 import { useSessao } from "./lib/useSessao";
@@ -33,7 +34,7 @@ export default function Escolha() {
         {CARDS.map((c) => {
           const pendentes = (tarefas ?? []).filter((t) => t.dono === c.dono && !t.feita);
           return (
-            <a key={c.dono} href={c.href} className={`mg-sheet cs-hub-card ${c.dono === "casal" ? "cs-hub-card--casal" : ""}`}>
+            <Link key={c.dono} href={c.href} className={`mg-sheet cs-hub-card ${c.dono === "casal" ? "cs-hub-card--casal" : ""}`}>
               <h2>{c.nome}</h2>
               {c.extra && <p className="mg-sub">{c.extra}</p>}
               <p className="cs-hub-count num">
@@ -47,7 +48,7 @@ export default function Escolha() {
                 ))}
               </ul>
               <span className="cs-hub-go">Abrir</span>
-            </a>
+            </Link>
           );
         })}
       </nav>

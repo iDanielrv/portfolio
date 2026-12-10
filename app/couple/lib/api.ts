@@ -1,5 +1,7 @@
 "use client";
 
+import { limparCache } from "./cache";
+
 /**
  * Conversa com a modan-api. O token do login fica no localStorage deste navegador;
  * a API confere tudo de novo a cada chamada.
@@ -15,19 +17,45 @@ export type Sessao = { token: string; expiraEm: string; pessoa: Pessoa };
 
 const KEY = "modan:sessao";
 
+// A sessão é lida do localStorage uma vez e guardada aqui; quem usa (useSessao) é
+// avisado quando ela muda: login, sair, 401 ou outra aba.
+let lidoRaw: string | null | undefined;
+let lida: Sessao | null = null;
+const ouvintes = new Set<() => void>();
+const avisar = () => ouvintes.forEach((f) => f());
+
 export function lerSessao(): Sessao | null {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? "null") as Sessao | null;
-    return s && new Date(s.expiraEm) > new Date() ? s : null;
-  } catch {
-    return null;
+  const raw = localStorage.getItem(KEY);
+  if (raw !== lidoRaw) {
+    lidoRaw = raw;
+    try {
+      lida = JSON.parse(raw ?? "null") as Sessao | null;
+    } catch {
+      lida = null;
+    }
   }
+  return lida && new Date(lida.expiraEm) > new Date() ? lida : null;
 }
 
-export const salvarSessao = (s: Sessao) => localStorage.setItem(KEY, JSON.stringify(s));
+export function assinarSessao(fn: () => void) {
+  ouvintes.add(fn);
+  const outraAba = (e: StorageEvent) => e.key === KEY && fn();
+  window.addEventListener("storage", outraAba);
+  return () => {
+    ouvintes.delete(fn);
+    window.removeEventListener("storage", outraAba);
+  };
+}
+
+export const salvarSessao = (s: Sessao) => {
+  localStorage.setItem(KEY, JSON.stringify(s));
+  avisar();
+};
+/** Apaga a sessão; o useSessao de quem estiver na tela leva para o login. */
 export const sair = () => {
   localStorage.removeItem(KEY);
-  window.location.href = "/couple/login";
+  limparCache();
+  avisar();
 };
 
 export class ApiError extends Error {
@@ -54,8 +82,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(0, "Não foi possível falar com a API. Ela está rodando?");
   }
   if (res.status === 401 && sessao) {
-    localStorage.removeItem(KEY);
-    window.location.href = `/couple/login?next=${encodeURIComponent(location.pathname + location.hash)}`;
+    sair();
   }
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { detail?: string; title?: string } | null;

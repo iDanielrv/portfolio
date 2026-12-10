@@ -1,19 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { lerSessao, type Sessao } from "./api";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { assinarSessao, lerSessao, type Sessao } from "./api";
 
-/** Sessão atual; sem ela, manda para o login guardando para onde voltar. */
+const nada = () => () => {};
+
+/**
+ * Sessão atual, sem esperar um efeito: ao navegar entre telas ela já vem pronta,
+ * então a tela não fica vazia. Sem sessão, manda para o login guardando para onde voltar.
+ */
 export function useSessao(): Sessao | null {
-  const [sessao, setSessao] = useState<Sessao | null>(null);
+  const sessao = useSyncExternalStore(assinarSessao, lerSessao, () => null);
+  // no servidor (e no primeiro render do navegador) ainda não dá para ler o localStorage
+  const noNavegador = useSyncExternalStore(nada, () => true, () => false);
+  const router = useRouter();
+  const pathname = usePathname();
+
   useEffect(() => {
-    const s = lerSessao();
-    if (!s) {
-      window.location.replace(`/couple/login?next=${encodeURIComponent(location.pathname + location.hash)}`);
-      return;
+    if (noNavegador && !sessao) {
+      router.replace(`/couple/login?next=${encodeURIComponent(pathname + window.location.hash)}`);
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSessao(s);
-  }, []);
+  }, [noNavegador, sessao, router, pathname]);
+
   return sessao;
 }

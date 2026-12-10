@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { formatBRL, formatDate, todayISO } from "@/app/couple/shared/format";
 import { currentMonth } from "@/app/couple/shared/goals";
@@ -44,7 +45,7 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
     <div className="mg">
       <aside className="mg-rail">
         <div>
-          <a href="/couple" className="mg-link cs-back">MoDan</a>
+          <Link href="/couple" className="mg-link cs-back">MoDan</Link>
           <p className="cs-couple">{nome}</p>
           <p className="mg-company-hint">Painel {pessoa === "b" ? "da" : "do"} {nome}</p>
         </div>

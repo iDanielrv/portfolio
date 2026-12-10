@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { API_URL, entrar } from "../lib/api";
 
 /** Só volta para dentro do /couple: o login não serve para mandar para outro site. */
@@ -14,6 +15,7 @@ export default function LoginPage() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [entrando, setEntrando] = useState(false);
+  const router = useRouter();
 
   const submit = async () => {
     if (!email.trim() || !senha) return setErro("Preencha e-mail e senha.");
@@ -21,7 +23,7 @@ export default function LoginPage() {
     setErro("");
     try {
       await entrar(email, senha);
-      window.location.href = destino();
+      router.replace(destino());
     } catch (e) {
       setErro((e as Error).message);
       setSenha("");

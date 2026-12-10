@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "../lib/store";
 import { sair } from "../lib/api";
@@ -48,7 +49,7 @@ export default function CasalPage() {
     <div className="mg">
       <aside className="mg-rail">
         <div>
-          <a href="/couple" className="mg-link cs-back">MoDan</a>
+          <Link href="/couple" className="mg-link cs-back">MoDan</Link>
           <p className="cs-couple">Casal</p>
           <p className="mg-company-hint">Painel do casal</p>
         </div>
