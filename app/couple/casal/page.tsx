@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useStore } from "./lib/store";
-import { Inicio } from "./components/Inicio";
-import { Dinheiro } from "./components/Dinheiro";
-import { Divisao } from "./components/Divisao";
-import { Patrimonio } from "./components/Patrimonio";
-import { Metas } from "./components/Metas";
-import { Agenda } from "./components/Agenda";
-import { RendaFixa } from "./components/RendaFixa";
+import { useStore } from "../lib/store";
+import { sair } from "../lib/api";
+import { useSessao } from "../lib/useSessao";
+import { Inicio } from "../components/Inicio";
+import { Dinheiro } from "../components/Dinheiro";
+import { Divisao } from "../components/Divisao";
+import { Patrimonio } from "../components/Patrimonio";
+import { Metas } from "../components/Metas";
+import { Agenda } from "../components/Agenda";
+import { RendaFixa } from "../components/RendaFixa";
 
 const NAV = [
   { slug: "inicio", label: "Início" },
@@ -17,7 +19,7 @@ const NAV = [
   { slug: "patrimonio", label: "Patrimônio" },
   { slug: "renda-fixa", label: "Renda fixa" },
   { slug: "metas", label: "Metas" },
-  { slug: "agenda", label: "Agenda e tarefas" },
+  { slug: "agenda", label: "Agenda e afazeres" },
 ] as const;
 type Slug = (typeof NAV)[number]["slug"];
 
@@ -36,15 +38,18 @@ function useHash(): Slug {
   return slug;
 }
 
-export default function CasaPage() {
+export default function CasalPage() {
+  const sessao = useSessao();
   const slug = useHash();
   const { store, update, reset } = useStore();
+  if (!sessao) return null;
 
   return (
     <div className="mg">
       <aside className="mg-rail">
         <div>
-          <p className="cs-couple">MoDan</p>
+          <a href="/couple" className="mg-link cs-back">MoDan</a>
+          <p className="cs-couple">Casal</p>
           <p className="mg-company-hint">Painel do casal</p>
         </div>
         <nav className="mg-nav" aria-label="Seções">
@@ -55,10 +60,14 @@ export default function CasaPage() {
           ))}
         </nav>
         <div className="mg-rail-foot">
-          <p style={{ margin: "0 0 6px" }}>Exemplo com dados fictícios, salvos só neste navegador.</p>
+          <p style={{ margin: "0 0 6px" }}>Afazeres salvos na API. O resto ainda é exemplo, salvo só neste navegador.</p>
           <button type="button" className="mg-link mg-link--move" style={{ padding: 0 }} onClick={reset}>
             Restaurar exemplo
           </button>
+          <p style={{ margin: "12px 0 0" }}>
+            {sessao.pessoa.nome} ·{" "}
+            <button type="button" className="mg-link" style={{ padding: 0 }} onClick={sair}>Sair</button>
+          </p>
         </div>
       </aside>
       <main className="mg-main">

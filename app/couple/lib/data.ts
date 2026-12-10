@@ -45,7 +45,6 @@ export type CasaGoal = {
   done?: boolean;
 };
 
-export type Task = { id: string; text: string; done: boolean; date?: string };
 export type CalEvent = { id: string; title: string; date: string };
 
 export type Store = {
@@ -56,7 +55,6 @@ export type Store = {
   investments: Investment[];
   fixed: FixedIncome[];
   goals: CasaGoal[];
-  tasks: Task[];
   events: CalEvent[];
   /** patrimônio no fim de cada mês já fechado */
   history: { month: string; value: number }[];
@@ -308,12 +306,6 @@ export function seed(): Store {
       { id: id(), title: "Revisar o seguro do carro", scope: "month", period: now, metric: "check", target: 1, done: false },
       { id: id(), title: `Receber R$ 130 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "income", target: 130000 },
       { id: id(), title: `Guardar R$ 24 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "saved", target: 24000 },
-    ],
-    tasks: [
-      { id: id(), text: "Pagar IPVA", done: false, date: `${shiftMonth(now, 1)}-15` },
-      { id: id(), text: "Comprar presente de aniversário da mãe", done: false, date: `${now}-18` },
-      { id: id(), text: "Cancelar assinatura que não usamos", done: true },
-      { id: id(), text: "Pesquisar passagens para o Chile", done: false },
     ],
     events: [
       { id: id(), title: "Jantar com os amigos", date: `${now}-13` },

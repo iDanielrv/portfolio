@@ -2,9 +2,11 @@
 
 import { formatBRL, formatDate, todayISO } from "@/app/management/lib/format";
 import { currentMonth, shiftMonth } from "@/app/management/lib/goals";
+import { useTarefas } from "../lib/tarefas";
 import { byCategory, goalPace, monthTotals, netWorth, PACE_TEXT, split, type Store } from "../lib/data";
 
 export function Inicio({ s }: { s: Store }) {
+  const { tarefas } = useTarefas("casal");
   const month = currentMonth();
   const today = todayISO();
   const now = new Date();
@@ -16,7 +18,7 @@ export function Inicio({ s }: { s: Store }) {
   const goals = s.goals.filter((g) => g.scope === "month" && g.period === month);
   const soon = [
     ...s.events.map((e) => ({ id: e.id, date: e.date, text: e.title })),
-    ...s.tasks.filter((x) => x.date && !x.done).map((x) => ({ id: x.id, date: x.date!, text: x.text })),
+    ...(tarefas ?? []).filter((x) => x.data && !x.feita).map((x) => ({ id: x.id, date: x.data!, text: x.texto })),
   ]
     .filter((x) => x.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
