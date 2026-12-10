@@ -196,3 +196,20 @@ html:has(body.cs-body), body.cs-body { background: #eceff3; color-scheme: light;
 .mg-totals .cs-osso:first-child { margin: 5px 0 4px; }
 .mg-totals .cs-osso-valor { margin: 8px 0 7.5px; }
 @media (max-width: 760px) { .mg-totals .cs-osso-valor { height: 16px !important; margin: 4px 0 3px; } }
+
+/* ---------- dois fatores ---------- */
+.cs-login-card--largo { max-width: 440px; }
+.cs-2fa-passos { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.cs-2fa-passo3 { margin: 0; font-size: 14px; }
+.cs-2fa-qr { display: grid; place-items: center; margin: 8px 0 12px; }
+.cs-2fa-qr img { display: block; width: 200px; height: 200px; image-rendering: pixelated; border: 1px solid var(--rule); border-radius: 8px; }
+.cs-2fa-chave { margin: 0 0 20px; font-size: 14px; }
+.cs-2fa-chave summary { cursor: pointer; color: var(--pen); font-weight: 700; }
+.cs-2fa-chave p.num { margin: 10px 0 4px; padding: 10px 12px; background: var(--paper); border-radius: 6px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; word-break: break-all; user-select: all; }
+.cs-codigo { font-size: 22px; font-weight: 700; letter-spacing: 0.3em; text-align: center; }
+.cs-codigo::placeholder { color: var(--rule); letter-spacing: 0.3em; }
+.cs-2fa-voltar { justify-self: center; padding: 0; }
+.cs-2fa-codigos { list-style: none; margin: 0 0 12px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; background: var(--paper); border-radius: 8px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; text-align: center; user-select: all; }
+.cs-2fa-acoes { display: flex; gap: 16px; margin-bottom: 16px; }
+.cs-2fa-acoes .mg-link { padding: 0; }
+.cs-2fa-guardei { margin: 0 0 16px; }

@@ -13,7 +13,7 @@ export const API_URL =
 
 export type Who = "a" | "b";
 export type Pessoa = { id: string; slug: Who; nome: string; email: string };
-export type Sessao = { token: string; expiraEm: string; pessoa: Pessoa };
+export type Sessao = { token: string; expiraEm: string; pessoa: Pessoa; codigosRestantes?: number };
 
 const KEY = "modan:sessao";
 
@@ -91,8 +91,30 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-export async function entrar(email: string, senha: string): Promise<Sessao> {
-  const s = await api<Sessao>("/auth/login", { method: "POST", body: JSON.stringify({ email, senha }) });
+/** 1ª etapa do login. A senha certa ainda não entra: devolve o que falta. */
+export type EtapaLogin = {
+  etapa: "configurar" | "codigo";
+  desafio: string;
+  expiraEm: string;
+  configuracao: { segredo: string; otpauthUri: string; qrCode: string } | null;
+};
+
+export const login = (email: string, senha: string) =>
+  api<EtapaLogin>("/auth/login", { method: "POST", body: JSON.stringify({ email, senha }) });
+
+/** Primeiro login: o primeiro código do app liga os dois fatores. Já salva a sessão. */
+export async function confirmarApp(desafio: string, codigo: string): Promise<string[]> {
+  const r = await api<{ sessao: Sessao; codigosRecuperacao: string[] }>("/auth/2fa/confirmar", {
+    method: "POST",
+    body: JSON.stringify({ desafio, codigo }),
+  });
+  salvarSessao(r.sessao);
+  return r.codigosRecuperacao;
+}
+
+/** Login de todo dia: código do app ou de recuperação. Salva a sessão. */
+export async function verificarCodigo(desafio: string, codigo: string): Promise<Sessao> {
+  const s = await api<Sessao>("/auth/2fa/verificar", { method: "POST", body: JSON.stringify({ desafio, codigo }) });
   salvarSessao(s);
   return s;
 }
