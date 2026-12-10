@@ -5,6 +5,7 @@ import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/f
 import { Empty } from "@/app/couple/shared/ui";
 import type { Who } from "../lib/api";
 import { CATEGORIAS_ENTRADA, CATEGORIAS_SAIDA, NOMES, type Lancamento, type NovoLancamento } from "../lib/lancamentos";
+import { OssoLista } from "./Skeleton";
 
 /** Formulário de lançamento: entrada ou saída, com categoria e "conta do casal". */
 export function NovoLancamentoForm({ pessoa, onCriar }: { pessoa: Who; onCriar: (l: NovoLancamento) => Promise<boolean> }) {
@@ -63,7 +64,7 @@ export function ListaLancamentos({ lista, onRemover, mostrarPessoa }: { lista: L
   return (
     <div className="mg-sheet">
       {lista === null ? (
-        <Empty>Carregando…</Empty>
+        <OssoLista linhas={4} valor />
       ) : lista.length ? (
         <ul className="mg-list">
           {lista.map((l) => (

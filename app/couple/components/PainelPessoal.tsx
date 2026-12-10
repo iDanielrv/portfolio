@@ -16,6 +16,7 @@ import { MonthSwitch } from "./bits";
 import { CategoryBars } from "./charts";
 import { ListaAfazeres } from "./ListaAfazeres";
 import { ListaLancamentos, NovoLancamentoForm } from "./Lancamentos";
+import { OssoBarras, OssoMini, OssoPainel, OssoTotais } from "./Skeleton";
 
 const SECOES = [
   { slug: "resumo", label: "Resumo" },
@@ -33,7 +34,7 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
   const fin = useLancamentos(mes, pessoa);
   const tarefas = useTarefas(pessoa);
   const agenda = useCompromissos();
-  if (!sessao) return null;
+  if (!sessao) return <OssoPainel />;
 
   const t = totais(fin.lista ?? []);
   const pendentes = (tarefas.tarefas ?? []).filter((x) => !x.feita);
@@ -75,11 +76,11 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
                 <h1>{new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}</h1>
               </header>
               <MonthSwitch month={mes} onChange={setMes} />
-              <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />
+              {fin.lista === null ? <OssoTotais /> : <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />}
               <div className="mg-overview">
                 <section className="mg-sheet mg-block">
                   <div className="mg-block-head"><h2>Próximos compromissos</h2><a href="#agenda">Agenda</a></div>
-                  {proximos.length ? (
+                  {agenda.lista === null ? <OssoMini /> : proximos.length ? (
                     <ul className="mg-mini">
                       {proximos.map((c) => (
                         <li key={c.id}>
@@ -93,11 +94,11 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
                 </section>
                 <section className="mg-sheet mg-block">
                   <div className="mg-block-head"><h2>Onde foi o dinheiro</h2><a href="#financeiro">Financeiro</a></div>
-                  <CategoryBars data={porCategoria(fin.lista ?? []).slice(0, 5)} />
+                  {fin.lista === null ? <OssoBarras /> : <CategoryBars data={porCategoria(fin.lista).slice(0, 5)} />}
                 </section>
                 <section className="mg-sheet mg-block">
                   <div className="mg-block-head"><h2>Afazeres pendentes ({pendentes.length})</h2><a href="#afazeres">Afazeres</a></div>
-                  {pendentes.length ? (
+                  {tarefas.tarefas === null ? <OssoMini /> : pendentes.length ? (
                     <ul className="mg-mini">
                       {pendentes.slice(0, 5).map((x) => (
                         <li key={x.id}>
@@ -123,7 +124,7 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
             <>
               <SectionHead title="Financeiro" description={`Entradas e saídas ${pessoa === "b" ? "da" : "do"} ${nome}: trabalho, empresa e gastos pessoais.`} />
               <MonthSwitch month={mes} onChange={setMes} />
-              <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />
+              {fin.lista === null ? <OssoTotais /> : <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />}
               <NovoLancamentoForm pessoa={pessoa} onCriar={fin.criar} />
               <div className="mg-group"><h2>Lançamentos do mês</h2><ListaLancamentos lista={fin.lista} onRemover={fin.remover} /></div>
             </>

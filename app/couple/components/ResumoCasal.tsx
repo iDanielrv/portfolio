@@ -12,6 +12,7 @@ import { MonthSwitch } from "./bits";
 import { CategoryBars } from "./charts";
 import { ListaLancamentos } from "./Lancamentos";
 import { Totais } from "./PainelPessoal";
+import { OssoBarras, OssoLista, OssoTotais } from "./Skeleton";
 
 /** Junta o financeiro do Daniel e o da Monique num resumo do mês, mais os afazeres dos três. */
 export function ResumoCasal() {
@@ -28,9 +29,12 @@ export function ResumoCasal() {
       <SectionHead title="Resumo do casal" description="O mês do Daniel e da Monique juntos, para vocês se organizarem." />
       {erro && <p role="alert" className="cs-login-erro">{erro}</p>}
       <MonthSwitch month={mes} onChange={setMes} />
-      <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />
+      {lista === null ? <OssoTotais /> : <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />}
       {contasCasal > 0 && <p className="cs-hint num">Contas do casal no mês: <b>{formatBRL(contasCasal)}</b></p>}
 
+      {lista === null ? (
+        <div className="mg-sheet" style={{ marginBottom: 24 }}><OssoLista linhas={3} valor data={false} /></div>
+      ) : (
       <div className="mg-sheet" style={{ overflowX: "auto", marginBottom: 24 }}>
         <table className="cs-table">
           <thead>
@@ -59,10 +63,11 @@ export function ResumoCasal() {
           </tbody>
         </table>
       </div>
+      )}
 
       <section className="mg-sheet cs-card" style={{ marginBottom: 24 }}>
         <h2>Onde foi o dinheiro dos dois</h2>
-        <CategoryBars data={porCategoria(todos)} />
+        {lista === null ? <OssoBarras /> : <CategoryBars data={porCategoria(todos)} />}
       </section>
 
       <div className="mg-group">

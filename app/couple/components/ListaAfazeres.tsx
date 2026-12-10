@@ -4,6 +4,7 @@ import { useState } from "react";
 import { formatDate, todayISO } from "@/app/couple/shared/format";
 import { Empty } from "@/app/couple/shared/ui";
 import { useTarefas, type Dono } from "../lib/tarefas";
+import { OssoLista } from "./Skeleton";
 
 /** Afazeres de um dono (Daniel, Monique ou casal), lidos e salvos na API. */
 export function ListaAfazeres({ dono }: { dono: Dono }) {
@@ -36,7 +37,7 @@ export function ListaAfazeres({ dono }: { dono: Dono }) {
 
       <div className="mg-sheet">
         {tarefas === null ? (
-          <Empty>Carregando…</Empty>
+          <OssoLista linhas={3} data={false} />
         ) : pendentes.length ? (
           <ul className="mg-list">
             {pendentes.map((t) => (

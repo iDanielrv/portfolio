@@ -5,6 +5,7 @@ import { formatDate, todayISO } from "@/app/couple/shared/format";
 import { Empty } from "@/app/couple/shared/ui";
 import { hhmm, useCompromissos, type Compromisso } from "../lib/compromissos";
 import type { Dono } from "../lib/tarefas";
+import { Osso, OssoLista } from "./Skeleton";
 
 const NOME: Record<Dono, string> = { a: "Daniel", b: "Monique", casal: "Casal" };
 
@@ -70,7 +71,14 @@ export function AgendaLista({ mostra, padrao, escolherDono }: { mostra: Dono[]; 
       </form>
 
       {lista === null ? (
-        <div className="mg-sheet"><Empty>Carregando…</Empty></div>
+        <div className="cs-agenda">
+          {[2, 1].map((n, i) => (
+            <section key={i} className="cs-agenda-dia">
+              <h3><Osso w={170} h={12} /></h3>
+              <div className="mg-sheet"><OssoLista linhas={n} data={false} /></div>
+            </section>
+          ))}
+        </div>
       ) : proximos.length ? (
         <Dias itens={proximos} hoje={hoje} padrao={escolherDono ? null : padrao} onRemover={remover} />
       ) : (

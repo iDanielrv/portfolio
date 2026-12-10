@@ -12,6 +12,7 @@ import { Patrimonio } from "../components/Patrimonio";
 import { Metas } from "../components/Metas";
 import { Agenda } from "../components/Agenda";
 import { RendaFixa } from "../components/RendaFixa";
+import { OssoPainel } from "../components/Skeleton";
 
 const NAV = [
   { slug: "inicio", label: "Resumo do mês", exemplo: false },
@@ -43,7 +44,7 @@ export default function CasalPage() {
   const sessao = useSessao();
   const slug = useHash();
   const { store, update, reset } = useStore();
-  if (!sessao) return null;
+  if (!sessao) return <OssoPainel secoes={7} />;
 
   return (
     <div className="mg">

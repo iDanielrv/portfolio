@@ -170,3 +170,29 @@
 /* O globals.css deixa o fundo preto no modo escuro do sistema; o MoDan é sempre claro.
    Sem isto, a tela pisca preta enquanto carrega. */
 html:has(body.cs-body), body.cs-body { background: #eceff3; color-scheme: light; }
+
+/* ---------- skeleton (carregando) ---------- */
+.cs-osso {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e2e6ec 0%, #eef1f5 45%, #e2e6ec 90%);
+  background-size: 220% 100%;
+  animation: cs-brilho 1.5s ease-in-out infinite;
+}
+.mg-sheet .cs-osso { background-image: linear-gradient(90deg, #e9ecf1 0%, #f5f7f9 45%, #e9ecf1 90%); }
+.cs-osso-2 { margin-top: 8px; }
+.cs-osso-mini { display: grid; gap: 12px; padding-top: 4px; }
+.cs-osso-barra { display: flex; align-items: center; gap: 12px; }
+.cs-osso-barra .cs-osso:last-child { flex: 1 1 auto; }
+.cs-osso-nav { display: grid; gap: 18px; margin-top: 28px; padding-left: 10px; }
+.mg-list li .mg-date .cs-osso + .cs-osso { margin-top: 6px; }
+.cs-hub-preview .cs-osso { margin-bottom: 8px; }
+.cs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes cs-brilho { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .cs-osso { animation: none; } }
+/* mesma altura da caixa de verdade (rótulo 13px e valor 22px, com a altura de linha) */
+.mg-totals .cs-osso:first-child { margin: 5px 0 4px; }
+.mg-totals .cs-osso-valor { margin: 8px 0 7.5px; }
+@media (max-width: 760px) { .mg-totals .cs-osso-valor { height: 16px !important; margin: 4px 0 3px; } }

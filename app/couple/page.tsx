@@ -5,6 +5,7 @@ import { formatDate, todayISO } from "@/app/couple/shared/format";
 import { sair } from "./lib/api";
 import { useSessao } from "./lib/useSessao";
 import { useTarefas, type Dono, type Tarefa } from "./lib/tarefas";
+import { OssoCard, OssoHub } from "./components/Skeleton";
 
 const CARDS: { dono: Dono; nome: string; href: string; extra?: string }[] = [
   { dono: "a", nome: "Daniel", href: "/couple/daniel" },
@@ -15,7 +16,7 @@ const CARDS: { dono: Dono; nome: string; href: string; extra?: string }[] = [
 export default function Escolha() {
   const sessao = useSessao();
   const { tarefas, erro } = useTarefas();
-  if (!sessao) return null;
+  if (!sessao) return <OssoHub />;
 
   const hoje = todayISO();
   return (
@@ -37,8 +38,9 @@ export default function Escolha() {
             <Link key={c.dono} href={c.href} className={`mg-sheet cs-hub-card ${c.dono === "casal" ? "cs-hub-card--casal" : ""}`}>
               <h2>{c.nome}</h2>
               {c.extra && <p className="mg-sub">{c.extra}</p>}
+              {tarefas === null ? <OssoCard /> : <>
               <p className="cs-hub-count num">
-                {tarefas === null ? "…" : pendentes.length === 0 ? "Nada pendente" : `${pendentes.length} ${pendentes.length === 1 ? "afazer pendente" : "afazeres pendentes"}`}
+                {pendentes.length === 0 ? "Nada pendente" : `${pendentes.length} ${pendentes.length === 1 ? "afazer pendente" : "afazeres pendentes"}`}
               </p>
               <ul className="cs-hub-preview">
                 {pendentes.slice(0, 3).map((t: Tarefa) => (
@@ -47,6 +49,7 @@ export default function Escolha() {
                   </li>
                 ))}
               </ul>
+              </>}
               <span className="cs-hub-go">Abrir</span>
             </Link>
           );
