@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/casa", destination: "/couple", permanent: true },
       { source: "/casa/:path*", destination: "/couple", permanent: true },
+      // o management virou o painel do Daniel (os dados agora ficam na modan-api)
+      { source: "/management", destination: "/couple/daniel", permanent: false },
+      { source: "/management/:path*", destination: "/couple/daniel", permanent: false },
     ];
   },
   experimental: {

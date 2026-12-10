@@ -1,5 +1,5 @@
-import { PaginaPessoal } from "../components/PaginaPessoal";
+import { PainelPessoal } from "../components/PainelPessoal";
 
 export default function Daniel() {
-  return <PaginaPessoal dono="a" nome="Daniel" />;
+  return <PainelPessoal pessoa="a" />;
 }

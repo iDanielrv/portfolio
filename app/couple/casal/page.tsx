@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "../lib/store";
 import { sair } from "../lib/api";
 import { useSessao } from "../lib/useSessao";
-import { Inicio } from "../components/Inicio";
+import { ResumoCasal } from "../components/ResumoCasal";
 import { Dinheiro } from "../components/Dinheiro";
 import { Divisao } from "../components/Divisao";
 import { Patrimonio } from "../components/Patrimonio";
@@ -13,13 +13,13 @@ import { Agenda } from "../components/Agenda";
 import { RendaFixa } from "../components/RendaFixa";
 
 const NAV = [
-  { slug: "inicio", label: "Início" },
-  { slug: "dinheiro", label: "Dinheiro" },
-  { slug: "divisao", label: "Divisão de contas" },
-  { slug: "patrimonio", label: "Patrimônio" },
-  { slug: "renda-fixa", label: "Renda fixa" },
-  { slug: "metas", label: "Metas" },
-  { slug: "agenda", label: "Agenda e afazeres" },
+  { slug: "inicio", label: "Resumo do mês", exemplo: false },
+  { slug: "agenda", label: "Agenda e afazeres", exemplo: false },
+  { slug: "dinheiro", label: "Dinheiro", exemplo: true },
+  { slug: "divisao", label: "Divisão de contas", exemplo: true },
+  { slug: "patrimonio", label: "Patrimônio", exemplo: true },
+  { slug: "renda-fixa", label: "Renda fixa", exemplo: true },
+  { slug: "metas", label: "Metas", exemplo: true },
 ] as const;
 type Slug = (typeof NAV)[number]["slug"];
 
@@ -56,11 +56,12 @@ export default function CasalPage() {
           {NAV.map((n) => (
             <a key={n.slug} href={`#${n.slug}`} aria-current={slug === n.slug ? "page" : undefined}>
               {n.label}
+              {n.exemplo && <span className="cs-exemplo">exemplo</span>}
             </a>
           ))}
         </nav>
         <div className="mg-rail-foot">
-          <p style={{ margin: "0 0 6px" }}>Afazeres salvos na API. O resto ainda é exemplo, salvo só neste navegador.</p>
+          <p style={{ margin: "0 0 6px" }}>Resumo e afazeres vêm da API. As seções marcadas como exemplo ainda usam dados fictícios deste navegador.</p>
           <button type="button" className="mg-link mg-link--move" style={{ padding: 0 }} onClick={reset}>
             Restaurar exemplo
           </button>
@@ -73,7 +74,7 @@ export default function CasalPage() {
       <main className="mg-main">
         {store && (
           <div className="mg-page">
-            {slug === "inicio" && <Inicio s={store} />}
+            {slug === "inicio" && <ResumoCasal />}
             {slug === "dinheiro" && <Dinheiro s={store} update={update} />}
             {slug === "divisao" && <Divisao s={store} update={update} />}
             {slug === "patrimonio" && <Patrimonio s={store} update={update} />}
