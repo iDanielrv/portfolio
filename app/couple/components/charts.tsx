@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL } from "@/app/management/lib/format";
+import { formatBRL } from "@/app/couple/shared/format";
 
 /*
  * Gráficos em SVG puro, sem biblioteca.

@@ -80,7 +80,7 @@ export default function CasalPage() {
             {slug === "patrimonio" && <Patrimonio s={store} update={update} />}
             {slug === "renda-fixa" && <RendaFixa s={store} update={update} />}
             {slug === "metas" && <Metas s={store} update={update} />}
-            {slug === "agenda" && <Agenda s={store} update={update} />}
+            {slug === "agenda" && <Agenda />}
           </div>
         )}
       </main>

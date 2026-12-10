@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/management/lib/format";
-import { Empty, SectionHead } from "@/app/management/components/ui";
+import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/format";
+import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import type { Store, Who } from "../lib/data";
 import { FIXED_KINDS, isExempt, project, timeLeft, type FixedIncome, type FixedKind } from "../lib/fixed";
 import { uid, type Update } from "../lib/store";

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatDate, todayISO } from "@/app/management/lib/format";
+import { formatDate, todayISO } from "@/app/couple/shared/format";
 import { sair } from "./lib/api";
 import { useSessao } from "./lib/useSessao";
 import { useTarefas, type Dono, type Tarefa } from "./lib/tarefas";

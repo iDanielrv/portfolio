@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import "../globals.css";
-import "../management/management.css";
+import "./shared/painel.css";
 import "./couple.css";
 
 /** MoDan, o painel do casal: não vai para busca nem para o sitemap. */

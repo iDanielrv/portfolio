@@ -1,8 +1,8 @@
 "use client";
 
-import { formatBRL, formatDate } from "@/app/management/lib/format";
-import { currentMonth } from "@/app/management/lib/goals";
-import { Empty, SectionHead } from "@/app/management/components/ui";
+import { formatBRL, formatDate } from "@/app/couple/shared/format";
+import { currentMonth } from "@/app/couple/shared/goals";
+import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import { split, type Store } from "../lib/data";
 import type { Update } from "../lib/store";
 

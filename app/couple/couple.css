@@ -152,3 +152,17 @@
 .mg.cs-page, .mg.cs-login { display: block; }
 .mg.cs-login { display: grid; }
 .cs-exemplo { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--rule); color: var(--ink-2); font-size: 11px; font-weight: 400; }
+
+/* ---------- agenda (compromissos e lembretes) ---------- */
+.cs-agenda-form { padding: 14px 16px; margin-bottom: 20px; }
+.cs-agenda-form .mg-input[type="date"], .cs-agenda-form .mg-input[type="time"] { flex: none; width: auto; }
+.cs-agenda { display: grid; gap: 18px; }
+.cs-agenda-dia h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.cs-agenda-dia h3.cs-agenda-hoje { color: var(--pen); }
+.cs-agenda-hora { flex: none; width: 64px; font-weight: 700; font-size: 14px; color: var(--ink); }
+.cs-agenda-passados { margin-top: 12px; opacity: 0.75; }
+.cs-dono { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+.cs-dono--casal { background: var(--pen-soft); color: var(--pen); }
+.cs-dono--a, .cs-dono--b { background: var(--rule); color: var(--ink-2); }
+.mg-overview:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .mg-overview:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr; } }

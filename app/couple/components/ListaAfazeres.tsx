@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { formatDate, todayISO } from "@/app/management/lib/format";
-import { Empty } from "@/app/management/components/ui";
+import { formatDate, todayISO } from "@/app/couple/shared/format";
+import { Empty } from "@/app/couple/shared/ui";
 import { useTarefas, type Dono } from "../lib/tarefas";
 
 /** Afazeres de um dono (Daniel, Monique ou casal), lidos e salvos na API. */

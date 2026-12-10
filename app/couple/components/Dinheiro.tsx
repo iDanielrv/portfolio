@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/management/lib/format";
-import { currentMonth } from "@/app/management/lib/goals";
-import { Empty, SectionHead } from "@/app/management/components/ui";
+import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/format";
+import { currentMonth } from "@/app/couple/shared/goals";
+import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import { byCategory, byPerson, CATEGORIES, INCOME_CATEGORIES, inMonth, monthSeries, monthTotals, type Entry, type Store, type Who } from "../lib/data";
 import { uid, type Update } from "../lib/store";
 import { CategoryBars, MonthColumns } from "./charts";

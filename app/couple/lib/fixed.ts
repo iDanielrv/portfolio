@@ -6,7 +6,7 @@
  * Dias úteis aqui descontam fins de semana e feriados nacionais
  * (inclusive Carnaval, Sexta-feira Santa e Corpus Christi).
  */
-import { fromISO, todayISO } from "@/app/management/lib/format";
+import { fromISO, todayISO } from "@/app/couple/shared/format";
 
 export const FIXED_KINDS = ["Tesouro Prefixado", "CDB", "LCI", "LCA", "LC", "Debênture"] as const;
 export type FixedKind = (typeof FIXED_KINDS)[number];

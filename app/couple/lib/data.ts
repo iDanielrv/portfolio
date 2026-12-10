@@ -2,9 +2,9 @@
  * Painel do casal — exemplo para avaliar o desenho.
  * Dados fictícios, guardados só neste navegador (localStorage).
  */
-import { fromISO, todayISO } from "@/app/management/lib/format";
+import { fromISO, todayISO } from "@/app/couple/shared/format";
 import { seedFixed, type FixedIncome } from "./fixed";
-import { currentMonth, shiftMonth } from "@/app/management/lib/goals";
+import { currentMonth, shiftMonth } from "@/app/couple/shared/goals";
 
 export type Who = "a" | "b";
 
@@ -45,7 +45,6 @@ export type CasaGoal = {
   done?: boolean;
 };
 
-export type CalEvent = { id: string; title: string; date: string };
 
 export type Store = {
   names: Record<Who, string>;
@@ -55,7 +54,6 @@ export type Store = {
   investments: Investment[];
   fixed: FixedIncome[];
   goals: CasaGoal[];
-  events: CalEvent[];
   /** patrimônio no fim de cada mês já fechado */
   history: { month: string; value: number }[];
 };
@@ -306,11 +304,6 @@ export function seed(): Store {
       { id: id(), title: "Revisar o seguro do carro", scope: "month", period: now, metric: "check", target: 1, done: false },
       { id: id(), title: `Receber R$ 130 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "income", target: 130000 },
       { id: id(), title: `Guardar R$ 24 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "saved", target: 24000 },
-    ],
-    events: [
-      { id: id(), title: "Jantar com os amigos", date: `${now}-13` },
-      { id: id(), title: "Consulta do pet", date: `${now}-22` },
-      { id: id(), title: "Ceia de Natal", date: `${now}-24` },
     ],
     history: [],
   };

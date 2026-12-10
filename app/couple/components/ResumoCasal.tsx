@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL } from "@/app/management/lib/format";
-import { currentMonth } from "@/app/management/lib/goals";
-import { SectionHead } from "@/app/management/components/ui";
+import { formatBRL } from "@/app/couple/shared/format";
+import { currentMonth } from "@/app/couple/shared/goals";
+import { SectionHead } from "@/app/couple/shared/ui";
 import type { Who } from "../lib/api";
 import { NOMES, porCategoria, totais, useLancamentos } from "../lib/lancamentos";
 import { useTarefas } from "../lib/tarefas";

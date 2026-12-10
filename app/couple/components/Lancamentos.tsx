@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/management/lib/format";
-import { Empty } from "@/app/management/components/ui";
+import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/format";
+import { Empty } from "@/app/couple/shared/ui";
 import type { Who } from "../lib/api";
 import { CATEGORIAS_ENTRADA, CATEGORIAS_SAIDA, NOMES, type Lancamento, type NovoLancamento } from "../lib/lancamentos";
 

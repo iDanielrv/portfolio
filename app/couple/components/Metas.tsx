@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, parseBRL } from "@/app/management/lib/format";
-import { currentMonth, monthLabel, shiftMonth } from "@/app/management/lib/goals";
-import { Empty, RemoveButton, SectionHead } from "@/app/management/components/ui";
+import { formatBRL, parseBRL } from "@/app/couple/shared/format";
+import { currentMonth, monthLabel, shiftMonth } from "@/app/couple/shared/goals";
+import { Empty, RemoveButton, SectionHead } from "@/app/couple/shared/ui";
 import { CATEGORIES, elapsed, goalPace, goalValue, PACE_TEXT, type CasaGoal, type GoalMetric, type Store } from "../lib/data";
 import { uid, type Update } from "../lib/store";
 

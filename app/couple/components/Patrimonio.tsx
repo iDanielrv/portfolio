@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, parseBRL, todayISO } from "@/app/management/lib/format";
-import { currentMonth, monthLabel } from "@/app/management/lib/goals";
-import { SectionHead } from "@/app/management/components/ui";
+import { formatBRL, parseBRL, todayISO } from "@/app/couple/shared/format";
+import { currentMonth, monthLabel } from "@/app/couple/shared/goals";
+import { SectionHead } from "@/app/couple/shared/ui";
 import { netWorth, reserveEta, reserveMonthly, reserveSaved, type Reserve, type Store } from "../lib/data";
 import { uid, type Update } from "../lib/store";
 import { NetWorthLine } from "./charts";

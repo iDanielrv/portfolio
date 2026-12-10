@@ -1,6 +1,6 @@
 "use client";
 
-import { currentMonth, monthLabel, shiftMonth } from "@/app/management/lib/goals";
+import { currentMonth, monthLabel, shiftMonth } from "@/app/couple/shared/goals";
 
 export function MonthSwitch({ month, onChange, extra }: { month: string; onChange: (m: string) => void; extra?: string }) {
   return (

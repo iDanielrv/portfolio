@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { formatBRL, formatDate, todayISO } from "@/app/management/lib/format";
-import { currentMonth } from "@/app/management/lib/goals";
-import { SectionHead } from "@/app/management/components/ui";
+import { formatBRL, formatDate, todayISO } from "@/app/couple/shared/format";
+import { currentMonth } from "@/app/couple/shared/goals";
+import { SectionHead } from "@/app/couple/shared/ui";
 import { sair, type Who } from "../lib/api";
 import { NOMES, porCategoria, totais, useLancamentos } from "../lib/lancamentos";
 import { useSecao } from "../lib/useSecao";
 import { useSessao } from "../lib/useSessao";
 import { useTarefas } from "../lib/tarefas";
+import { hhmm, useCompromissos } from "../lib/compromissos";
+import { AgendaLista } from "./AgendaLista";
 import { MonthSwitch } from "./bits";
 import { CategoryBars } from "./charts";
 import { ListaAfazeres } from "./ListaAfazeres";
@@ -16,6 +18,7 @@ import { ListaLancamentos, NovoLancamentoForm } from "./Lancamentos";
 
 const SECOES = [
   { slug: "resumo", label: "Resumo" },
+  { slug: "agenda", label: "Agenda" },
   { slug: "financeiro", label: "Financeiro" },
   { slug: "afazeres", label: "Afazeres" },
 ] as const;
@@ -28,11 +31,14 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
   const [mes, setMes] = useState(currentMonth);
   const fin = useLancamentos(mes, pessoa);
   const tarefas = useTarefas(pessoa);
+  const agenda = useCompromissos();
   if (!sessao) return null;
 
   const t = totais(fin.lista ?? []);
   const pendentes = (tarefas.tarefas ?? []).filter((x) => !x.feita);
   const nome = NOMES[pessoa];
+  const hoje = todayISO();
+  const proximos = (agenda.lista ?? []).filter((c) => (c.dono === pessoa || c.dono === "casal") && c.data >= hoje).slice(0, 5);
 
   return (
     <div className="mg">
@@ -71,6 +77,20 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
               <Totais entrou={t.entrou} saiu={t.saiu} saldo={t.saldo} />
               <div className="mg-overview">
                 <section className="mg-sheet mg-block">
+                  <div className="mg-block-head"><h2>Próximos compromissos</h2><a href="#agenda">Agenda</a></div>
+                  {proximos.length ? (
+                    <ul className="mg-mini">
+                      {proximos.map((c) => (
+                        <li key={c.id}>
+                          <b className="num">{c.data === hoje ? "Hoje" : formatDate(c.data, { day: "2-digit", month: "2-digit" })}{hhmm(c.hora) ? ` ${hhmm(c.hora)}` : ""} </b>
+                          {c.titulo}
+                          {c.dono === "casal" && <span className="cs-who"> · casal</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p className="mg-sub">Nada marcado. <a href="#agenda">Marcar um compromisso</a></p>}
+                </section>
+                <section className="mg-sheet mg-block">
                   <div className="mg-block-head"><h2>Onde foi o dinheiro</h2><a href="#financeiro">Financeiro</a></div>
                   <CategoryBars data={porCategoria(fin.lista ?? []).slice(0, 5)} />
                 </section>
@@ -88,6 +108,13 @@ export function PainelPessoal({ pessoa }: { pessoa: Who }) {
                   ) : <p className="mg-sub">Nada pendente.</p>}
                 </section>
               </div>
+            </>
+          )}
+
+          {secao === "agenda" && (
+            <>
+              <SectionHead title="Agenda" description={`Compromissos e lembretes ${pessoa === "b" ? "da" : "do"} ${nome}. Os do casal aparecem aqui também.`} />
+              <AgendaLista mostra={[pessoa, "casal"]} padrao={pessoa} />
             </>
           )}
 
