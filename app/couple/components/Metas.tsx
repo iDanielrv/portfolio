@@ -5,7 +5,7 @@ import { formatBRL, parseBRL } from "@/app/couple/shared/format";
 import { currentMonth, monthLabel, shiftMonth } from "@/app/couple/shared/goals";
 import { Empty, RemoveButton, SectionHead } from "@/app/couple/shared/ui";
 import { CATEGORIES, elapsed, goalPace, goalValue, PACE_TEXT, type CasaGoal, type GoalMetric, type Store } from "../lib/data";
-import { uid, type Update } from "../lib/store";
+import type { AcoesCasal } from "../lib/casal";
 
 const METRICS: { id: GoalMetric; label: string; hint: string }[] = [
   { id: "saved", label: "Guardar dinheiro", hint: "lê os depósitos nas reservas" },
@@ -16,7 +16,7 @@ const METRICS: { id: GoalMetric; label: string; hint: string }[] = [
 ];
 const isMoney = (m: GoalMetric) => m === "saved" || m === "income" || m === "spend-cap";
 
-export function Metas({ s, update }: { s: Store; update: Update }) {
+export function Metas({ s, a }: { s: Store; a: AcoesCasal }) {
   const [scope, setScope] = useState<"month" | "year">("month");
   const [month, setMonth] = useState(currentMonth);
   const [year, setYear] = useState(currentMonth().slice(0, 4));
@@ -28,8 +28,8 @@ export function Metas({ s, update }: { s: Store; update: Update }) {
   }).length;
   const isPast = elapsed({ scope, period } as CasaGoal) >= 1 && period !== (scope === "month" ? currentMonth() : currentMonth().slice(0, 4));
 
-  const patch = (id: string, p: Partial<CasaGoal>) => update((st) => ({ ...st, goals: st.goals.map((g) => (g.id === id ? { ...g, ...p } : g)) }));
-  const remove = (id: string) => update((st) => ({ ...st, goals: st.goals.filter((g) => g.id !== id) }));
+  const patch = (id: string, p: { current?: number; done?: boolean }) => void a.mudarMeta(id, p);
+  const remove = (id: string) => void a.removerMeta(id);
   const step = (d: number) => (scope === "month" ? setMonth(shiftMonth(month, d)) : setYear(String(Number(year) + d)));
 
   return (
@@ -50,7 +50,7 @@ export function Metas({ s, update }: { s: Store; update: Update }) {
         <button type="button" className="mg-month-btn" onClick={() => step(1)} aria-label="Próximo período">›</button>
       </div>
 
-      {!isPast && <NewGoal scope={scope} period={period} update={update} />}
+      {!isPast && <NewGoal scope={scope} period={period} a={a} />}
 
       {list.length ? (
         <div style={{ display: "grid", gap: 12 }}>
@@ -63,7 +63,7 @@ export function Metas({ s, update }: { s: Store; update: Update }) {
   );
 }
 
-function GoalCard({ g, s, onPatch, onRemove }: { g: CasaGoal; s: Store; onPatch: (p: Partial<CasaGoal>) => void; onRemove: () => void }) {
+function GoalCard({ g, s, onPatch, onRemove }: { g: CasaGoal; s: Store; onPatch: (p: { current?: number; done?: boolean }) => void; onRemove: () => void }) {
   const value = goalValue(g, s.entries);
   const { ratio, pace } = goalPace(g, s.entries);
   const t = elapsed(g);
@@ -122,14 +122,14 @@ function GoalCard({ g, s, onPatch, onRemove }: { g: CasaGoal; s: Store; onPatch:
   );
 }
 
-function NewGoal({ scope, period, update }: { scope: "month" | "year"; period: string; update: Update }) {
+function NewGoal({ scope, period, a }: { scope: "month" | "year"; period: string; a: AcoesCasal }) {
   const [title, setTitle] = useState("");
   const [metric, setMetric] = useState<GoalMetric>("saved");
   const [target, setTarget] = useState("");
   const [category, setCategory] = useState("Lazer");
   const [error, setError] = useState("");
 
-  const submit = () => {
+  const submit = async () => {
     if (!title.trim()) return setError("Dê um nome para a meta.");
     let t = 1;
     if (metric !== "check") {
@@ -137,15 +137,15 @@ function NewGoal({ scope, period, update }: { scope: "month" | "year"; period: s
       if (!v || v <= 0) return setError(isMoney(metric) ? "Digite o valor da meta, por exemplo 1.000,00." : "Digite o alvo, por exemplo 2.");
       t = v;
     }
-    const g: CasaGoal = { id: uid(), title: title.trim(), scope, period, metric, target: t, category: metric === "spend-cap" ? category : undefined, current: metric === "count" ? 0 : undefined, done: metric === "check" ? false : undefined };
-    update((st) => ({ ...st, goals: [...st.goals, g] }));
+    const ok = await a.criarMeta({ title: title.trim(), scope, period, metric, target: t, category: metric === "spend-cap" ? category : undefined });
+    if (!ok) return;
     setTitle("");
     setTarget("");
     setError("");
   };
 
   return (
-    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
       <div className="mg-form" style={{ margin: 0 }}>
         <input className="mg-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nome da meta" aria-label="Nome da meta" />
         <select className="mg-input mg-input--short" value={metric} onChange={(e) => setMetric(e.target.value as GoalMetric)} aria-label="Tipo de meta">

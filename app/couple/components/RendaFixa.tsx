@@ -4,14 +4,14 @@ import { useState } from "react";
 import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/format";
 import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import type { Store, Who } from "../lib/data";
-import { FIXED_KINDS, isExempt, project, timeLeft, type FixedIncome, type FixedKind } from "../lib/fixed";
-import { uid, type Update } from "../lib/store";
+import { FIXED_KINDS, isExempt, project, timeLeft, type FixedKind } from "../lib/fixed";
+import type { AcoesCasal } from "../lib/casal";
 import { MaturityColumns } from "./charts";
 
 const pct = (v: number) => `${v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 2 })}%`;
 const short = (iso: string) => formatDate(iso, { day: "2-digit", month: "2-digit", year: "numeric" });
 
-export function RendaFixa({ s, update }: { s: Store; update: Update }) {
+export function RendaFixa({ s, a }: { s: Store; a: AcoesCasal }) {
   const today = todayISO();
   const all = s.fixed.map((f) => ({ f, p: project(f, today) }));
   const active = all.filter((x) => !x.f.redeemed).sort((a, b) => a.f.maturity.localeCompare(b.f.maturity));
@@ -30,8 +30,8 @@ export function RendaFixa({ s, update }: { s: Store; update: Update }) {
     byYear.set(y, b);
   }
 
-  const patch = (id: string, p: Partial<FixedIncome>) => update((st) => ({ ...st, fixed: st.fixed.map((f) => (f.id === id ? { ...f, ...p } : f)) }));
-  const remove = (id: string) => update((st) => ({ ...st, fixed: st.fixed.filter((f) => f.id !== id) }));
+  const resgatar = (id: string, resgatado: boolean) => void a.resgatar(id, resgatado);
+  const remove = (id: string) => void a.removerTitulo(id);
 
   return (
     <>
@@ -54,7 +54,7 @@ export function RendaFixa({ s, update }: { s: Store; update: Update }) {
         <MaturityColumns data={[...byYear.values()].sort((a, b) => a.label.localeCompare(b.label))} />
       </section>
 
-      <NewFixed s={s} update={update} />
+      <NewFixed s={s} a={a} />
 
       <div className="mg-group">
         <h2>Aplicações ({active.length})</h2>
@@ -91,7 +91,7 @@ export function RendaFixa({ s, update }: { s: Store; update: Update }) {
                     {p.matured ? `Venceu em ${short(f.maturity)}. O dinheiro já deve estar na conta.` : `${Math.round(p.progress * 100)}% do prazo · ${timeLeft(p.daysLeft)}`}
                   </span>
                   {p.matured ? (
-                    <button type="button" className="mg-btn mg-btn--quiet" onClick={() => patch(f.id, { redeemed: true })}>Marcar como resgatado</button>
+                    <button type="button" className="mg-btn mg-btn--quiet" onClick={() => resgatar(f.id, true)}>Marcar como resgatado</button>
                   ) : (
                     <button type="button" className="mg-link" onClick={() => remove(f.id)} aria-label={`Remover ${f.name}`}>Remover</button>
                   )}
@@ -112,7 +112,7 @@ export function RendaFixa({ s, update }: { s: Store; update: Update }) {
               {redeemed.map(({ f, p }) => (
                 <li key={f.id}>
                   <span className="mg-grow">{f.name}<div className="cs-who">{formatBRL(f.invested)} → {formatBRL(p.net)} · venceu em {short(f.maturity)}</div></span>
-                  <button type="button" className="mg-link" onClick={() => patch(f.id, { redeemed: false })}>Desfazer</button>
+                  <button type="button" className="mg-link" onClick={() => resgatar(f.id, false)}>Desfazer</button>
                 </li>
               ))}
             </ul>
@@ -129,7 +129,7 @@ export function RendaFixa({ s, update }: { s: Store; update: Update }) {
   );
 }
 
-function NewFixed({ s, update }: { s: Store; update: Update }) {
+function NewFixed({ s, a }: { s: Store; a: AcoesCasal }) {
   const [name, setName] = useState("");
   const [kind, setKind] = useState<FixedKind>("CDB");
   const [issuer, setIssuer] = useState("");
@@ -137,19 +137,18 @@ function NewFixed({ s, update }: { s: Store; update: Update }) {
   const [rate, setRate] = useState("");
   const [start, setStart] = useState(todayISO());
   const [maturity, setMaturity] = useState("");
-  const [who, setWho] = useState<Who>("a");
+  const [who, setWho] = useState<Who>(a.eu);
   const [reserveId, setReserveId] = useState("");
   const [error, setError] = useState("");
 
-  const submit = () => {
+  const submit = async () => {
     const v = parseBRL(amount);
     const r = Number(rate.replace(",", ".").replace(/[^\d.]/g, ""));
     if (v === null) return setError("Digite quanto aplicou, por exemplo 5.000,00.");
     if (!r || r <= 0 || r > 100) return setError("Digite a taxa ao ano, por exemplo 13,5.");
     if (!maturity) return setError("Escolha a data de vencimento.");
     if (maturity <= start) return setError("O vencimento precisa ser depois da data da aplicação.");
-    const f: FixedIncome = {
-      id: uid(),
+    const ok = await a.criarTitulo({
       name: name.trim() || `${kind}${issuer.trim() ? ` ${issuer.trim()}` : ""} ${maturity.slice(0, 4)}`,
       kind,
       issuer: issuer.trim() || undefined,
@@ -159,13 +158,13 @@ function NewFixed({ s, update }: { s: Store; update: Update }) {
       start,
       maturity,
       reserveId: reserveId || undefined,
-    };
-    update((st) => ({ ...st, fixed: [...st.fixed, f] }));
+    });
+    if (!ok) return;
     setName(""); setIssuer(""); setAmount(""); setRate(""); setMaturity(""); setError("");
   };
 
   return (
-    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
       <h2 style={{ margin: "0 0 10px", fontSize: 15 }}>Nova aplicação</h2>
       <div className="mg-form" style={{ margin: 0 }}>
         <select className="mg-input mg-input--short" value={kind} onChange={(e) => setKind(e.target.value as FixedKind)} aria-label="Tipo de título">

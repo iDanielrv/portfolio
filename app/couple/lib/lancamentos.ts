@@ -14,16 +14,23 @@ export const CATEGORIAS_SAIDA = [
 export type Lancamento = {
   id: string;
   pessoa: Who;
-  tipo: "entrada" | "saida";
+  /** guardado = depósito numa reserva (painel do casal) */
+  tipo: "entrada" | "saida" | "guardado";
   descricao: string;
   valor: number;
   data: string;
   categoria: string | null;
   doCasal: boolean;
+  /** pendente = a receber / a pagar */
+  status: "ok" | "pendente";
+  /** conta do casal que já entrou num acerto */
+  acertado: boolean;
+  reservaId: string | null;
   criadoEm: string;
 };
 
-export type NovoLancamento = Omit<Lancamento, "id" | "criadoEm">;
+/** O painel pessoal lança só entrada e saída; o resto fica com o padrão da API. */
+export type NovoLancamento = Pick<Lancamento, "pessoa" | "descricao" | "valor" | "data" | "categoria" | "doCasal"> & { tipo: "entrada" | "saida" };
 
 /** Lançamentos do mês (AAAA-MM). Sem `pessoa`, os dois: é o que o casal usa. */
 export function useLancamentos(mes: string, pessoa?: Who) {
@@ -40,8 +47,9 @@ export function useLancamentos(mes: string, pessoa?: Who) {
   };
 }
 
+/** Entrou = o que já foi recebido (a receber fica de fora). Depósito em reserva não é gasto. */
 export function totais(lista: Lancamento[]) {
-  const entrou = lista.filter((l) => l.tipo === "entrada").reduce((s, l) => s + l.valor, 0);
+  const entrou = lista.filter((l) => l.tipo === "entrada" && l.status === "ok").reduce((s, l) => s + l.valor, 0);
   const saiu = lista.filter((l) => l.tipo === "saida").reduce((s, l) => s + l.valor, 0);
   return { entrou, saiu, saldo: entrou - saiu };
 }

@@ -5,13 +5,13 @@ import { formatBRL, formatDate, parseBRL, todayISO } from "@/app/couple/shared/f
 import { currentMonth } from "@/app/couple/shared/goals";
 import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import { byCategory, byPerson, CATEGORIES, INCOME_CATEGORIES, inMonth, monthSeries, monthTotals, type Entry, type Store, type Who } from "../lib/data";
-import { uid, type Update } from "../lib/store";
+import type { AcoesCasal } from "../lib/casal";
 import { CategoryBars, MonthColumns } from "./charts";
 import { MonthSwitch, Pills } from "./bits";
 
 type Filter = "all" | Who | "pending";
 
-export function Dinheiro({ s, update }: { s: Store; update: Update }) {
+export function Dinheiro({ s, a }: { s: Store; a: AcoesCasal }) {
   const [month, setMonth] = useState(currentMonth);
   const [filter, setFilter] = useState<Filter>("all");
   const t = monthTotals(s.entries, month);
@@ -22,9 +22,8 @@ export function Dinheiro({ s, update }: { s: Store; update: Update }) {
     .filter((e) => (filter === "all" ? true : filter === "pending" ? e.status === "pending" : e.who === filter))
     .sort((a, b) => b.date.localeCompare(a.date));
 
-  const markReceived = (id: string) =>
-    update((st) => ({ ...st, entries: st.entries.map((e) => (e.id === id ? { ...e, status: "ok" as const, date: e.date > todayISO() ? todayISO() : e.date } : e)) }));
-  const remove = (id: string) => update((st) => ({ ...st, entries: st.entries.filter((e) => e.id !== id) }));
+  const markReceived = (e: Entry) => void a.marcarRecebido(e);
+  const remove = (id: string) => void a.removerLancamento(id);
 
   return (
     <>
@@ -39,7 +38,7 @@ export function Dinheiro({ s, update }: { s: Store; update: Update }) {
       </div>
       {t.toReceive > 0 && <p className="cs-hint num">A receber neste mês: <b>{formatBRL(t.toReceive)}</b></p>}
 
-      <NewEntry s={s} update={update} />
+      <NewEntry s={s} a={a} />
 
       <div className="cs-two">
         <section className="mg-sheet cs-card">
@@ -90,7 +89,7 @@ export function Dinheiro({ s, update }: { s: Store; update: Update }) {
                     </div>
                   </div>
                   {e.status === "pending" && (
-                    <button type="button" className="cs-badge cs-badge--pending" style={{ border: 0, cursor: "pointer" }} onClick={() => markReceived(e.id)} title="Marcar como recebido">
+                    <button type="button" className="cs-badge cs-badge--pending" style={{ border: 0, cursor: "pointer" }} onClick={() => markReceived(e)} title="Marcar como recebido">
                       A receber · marcar recebido
                     </button>
                   )}
@@ -111,13 +110,13 @@ export function Dinheiro({ s, update }: { s: Store; update: Update }) {
   );
 }
 
-function NewEntry({ s, update }: { s: Store; update: Update }) {
+function NewEntry({ s, a }: { s: Store; a: AcoesCasal }) {
   const [kind, setKind] = useState<Entry["kind"]>("expense");
   const [desc, setDesc] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Mercado");
   const [reserveId, setReserveId] = useState(s.reserves[0]?.id ?? "");
-  const [who, setWho] = useState<Who>("a");
+  const [who, setWho] = useState<Who>(a.eu);
   const [date, setDate] = useState(todayISO());
   const [shared, setShared] = useState(true);
   const [pending, setPending] = useState(false);
@@ -129,14 +128,14 @@ function NewEntry({ s, update }: { s: Store; update: Update }) {
     setCategory(k === "income" ? "Salário" : "Mercado");
   };
 
-  const submit = () => {
+  const submit = async () => {
     const value = parseBRL(amount);
-    const reserve = s.reserves.find((r) => r.id === reserveId);
+    const reserve = s.reserves.find((r) => r.id === (reserveId || s.reserves[0]?.id));
+    if (kind === "saving" && !reserve) return setError("Crie uma reserva em Patrimônio para guardar dinheiro nela.");
     const text = desc.trim() || (kind === "saving" ? `Depósito: ${reserve?.name ?? ""}` : "");
     if (!text) return setError("Escreva uma descrição.");
     if (value === null) return setError("Digite um valor maior que zero, por exemplo 250,00.");
-    const e: Entry = {
-      id: uid(),
+    const ok = await a.lancar({
       kind,
       desc: text,
       amount: value,
@@ -145,16 +144,16 @@ function NewEntry({ s, update }: { s: Store; update: Update }) {
       category: kind === "saving" ? "Reservas" : category,
       status: kind === "income" && pending ? "pending" : "ok",
       shared: kind === "expense" ? shared : undefined,
-      reserveId: kind === "saving" ? reserveId : undefined,
-    };
-    update((st) => ({ ...st, entries: [e, ...st.entries] }));
+      reserveId: kind === "saving" ? reserve?.id : undefined,
+    });
+    if (!ok) return;
     setDesc("");
     setAmount("");
     setError("");
   };
 
   return (
-    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+    <form className="mg-sheet mg-newgoal" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
       <div className="cs-tabs" role="group" aria-label="Tipo de lançamento" style={{ marginBottom: 10 }}>
         {([["expense", "Gasto"], ["income", "Entrada"], ["saving", "Guardar"]] as const).map(([k, l]) => (
           <button key={k} type="button" aria-pressed={kind === k} onClick={() => changeKind(k)}>{l}</button>
@@ -165,7 +164,7 @@ function NewEntry({ s, update }: { s: Store; update: Update }) {
         <input className="mg-input mg-input--short num" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="R$ 0,00" inputMode="decimal" aria-label="Valor" />
         {kind === "saving" ? (
           <select className="mg-input mg-input--short" value={reserveId} onChange={(e) => setReserveId(e.target.value)} aria-label="Reserva">
-            {s.reserves.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+            {s.reserves.length ? s.reserves.map((r) => <option key={r.id} value={r.id}>{r.name}</option>) : <option value="">Nenhuma reserva ainda</option>}
           </select>
         ) : (
           <select className="mg-input mg-input--short" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Categoria">

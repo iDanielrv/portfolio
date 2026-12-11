@@ -9,7 +9,7 @@ import { OssoLista } from "./Skeleton";
 
 /** Formulário de lançamento: entrada ou saída, com categoria e "conta do casal". */
 export function NovoLancamentoForm({ pessoa, onCriar }: { pessoa: Who; onCriar: (l: NovoLancamento) => Promise<boolean> }) {
-  const [tipo, setTipo] = useState<Lancamento["tipo"]>("saida");
+  const [tipo, setTipo] = useState<NovoLancamento["tipo"]>("saida");
   const [descricao, setDescricao] = useState("");
   const [valor, setValor] = useState("");
   const [categoria, setCategoria] = useState("Mercado");
@@ -17,7 +17,7 @@ export function NovoLancamentoForm({ pessoa, onCriar }: { pessoa: Who; onCriar: 
   const [doCasal, setDoCasal] = useState(false);
   const [erro, setErro] = useState("");
 
-  const trocarTipo = (t: Lancamento["tipo"]) => {
+  const trocarTipo = (t: NovoLancamento["tipo"]) => {
     setTipo(t);
     setCategoria(t === "entrada" ? "Salário" : "Mercado");
   };
@@ -75,16 +75,19 @@ export function ListaLancamentos({ lista, onRemover, mostrarPessoa }: { lista: L
               </div>
               <div className="mg-grow">
                 {l.descricao}
-                {(mostrarPessoa || l.doCasal) && (
+                {(mostrarPessoa || l.doCasal || l.status === "pendente" || l.tipo === "guardado") && (
                   <div className="cs-who">
-                    {mostrarPessoa ? NOMES[l.pessoa] : ""}
-                    {mostrarPessoa && l.doCasal ? " · " : ""}
-                    {l.doCasal ? "conta do casal" : ""}
+                    {[
+                      mostrarPessoa ? NOMES[l.pessoa] : "",
+                      l.doCasal ? "conta do casal" : "",
+                      l.tipo === "guardado" ? "guardado numa reserva" : "",
+                      l.status === "pendente" ? (l.tipo === "entrada" ? "a receber" : "a pagar") : "",
+                    ].filter(Boolean).join(" · ")}
                   </div>
                 )}
               </div>
-              <span className={`mg-amount num ${l.tipo === "entrada" ? "mg-in" : "mg-out"}`}>
-                {l.tipo === "entrada" ? "+ " : "− "}
+              <span className={`mg-amount num ${l.tipo === "entrada" ? "mg-in" : l.tipo === "saida" ? "mg-out" : ""}`}>
+                {l.tipo === "entrada" ? "+ " : l.tipo === "saida" ? "− " : "→ "}
                 {formatBRL(l.valor)}
               </span>
               {onRemover && <button type="button" className="mg-link" onClick={() => onRemover(l.id)} aria-label={`Apagar ${l.descricao}`}>Apagar</button>}

@@ -1,9 +1,9 @@
 /**
- * Painel do casal — exemplo para avaliar o desenho.
- * Dados fictícios, guardados só neste navegador (localStorage).
+ * Painel do casal: tipos e cálculos. Os dados vêm da modan-api (lib/casal.ts);
+ * os cálculos ficam aqui, no front.
  */
 import { fromISO, todayISO } from "@/app/couple/shared/format";
-import { seedFixed, type FixedIncome } from "./fixed";
+import type { FixedIncome } from "./fixed";
 import { currentMonth, shiftMonth } from "@/app/couple/shared/goals";
 
 export type Who = "a" | "b";
@@ -230,89 +230,3 @@ export const PACE_TEXT: Record<Pace, string> = {
   over: "Estourou",
   within: "Dentro do limite",
 };
-
-/* ── dados de exemplo ── */
-
-let n = 0;
-const id = () => `x${++n}`;
-
-export function seed(): Store {
-  n = 0;
-  const now = currentMonth();
-  const today = todayISO();
-  // o ano inteiro até o mês atual, para as metas do ano terem base
-  const months = Array.from({ length: 12 }, (_, i) => shiftMonth(now, i - 11));
-  const entries: Entry[] = [];
-  const add = (e: Omit<Entry, "id">) => {
-    // no mês corrente, só o que já aconteceu até hoje (exceto o que está a receber)
-    if (e.date > today && e.status === "ok") return;
-    entries.push({ id: id(), ...e });
-  };
-  const reserves: Reserve[] = [
-    { id: "r1", name: "Reserva de emergência", target: 30000, start: 8000 },
-    { id: "r2", name: "Viagem para o Chile", target: 12000, start: 1200, deadline: `${Number(now.slice(0, 4)) + 1}-07` },
-    { id: "r3", name: "Carro", target: 40000, start: 2000 },
-  ];
-
-  months.forEach((m, i) => {
-    const d = (day: number) => `${m}-${String(day).padStart(2, "0")}`;
-    const wiggle = (base: number, k: number) => Math.round(base * (1 + 0.12 * Math.sin(i * 1.7 + k)));
-    add({ kind: "income", desc: "Salário", amount: 5200, date: d(5), category: "Salário", who: "a", status: "ok" });
-    add({ kind: "income", desc: "Salário", amount: 4300, date: d(5), category: "Salário", who: "b", status: "ok" });
-    if (i % 2 === 0) add({ kind: "income", desc: "Site para cliente", amount: wiggle(1800, 1), date: d(18), category: "Freelance", who: "a", status: "ok" });
-    if (i === 5 || i === 11) add({ kind: "income", desc: "Bônus semestral", amount: 2100, date: d(20), category: "Bônus", who: "b", status: "ok" });
-    add({ kind: "income", desc: "Rendimento Tesouro", amount: wiggle(140, 2), date: d(1), category: "Rendimentos", who: "a", status: "ok" });
-
-    add({ kind: "expense", desc: "Aluguel", amount: 1800, date: d(8), category: "Moradia", who: "a", status: "ok", shared: true });
-    add({ kind: "expense", desc: "Luz, água e internet", amount: wiggle(420, 3), date: d(10), category: "Contas da casa", who: "b", status: "ok", shared: true });
-    add({ kind: "expense", desc: "Mercado do mês", amount: wiggle(780, 4), date: d(6), category: "Mercado", who: i % 2 ? "a" : "b", status: "ok", shared: true });
-    add({ kind: "expense", desc: "Feira e padaria", amount: wiggle(310, 5), date: d(21), category: "Mercado", who: i % 2 ? "b" : "a", status: "ok", shared: true });
-    add({ kind: "expense", desc: "Restaurantes", amount: wiggle(460, 6), date: d(14), category: "Alimentação fora", who: "a", status: "ok" });
-    add({ kind: "expense", desc: "Combustível", amount: wiggle(380, 7), date: d(12), category: "Transporte", who: "a", status: "ok" });
-    add({ kind: "expense", desc: "Barzinho", amount: wiggle(120, 10), date: d(2), category: "Lazer", who: "a", status: "ok" });
-    add({ kind: "expense", desc: "Cinema e passeios", amount: wiggle(340, 8), date: d(16), category: "Lazer", who: "b", status: "ok" });
-    add({ kind: "expense", desc: "Streaming e apps", amount: 119.8, date: d(3), category: "Assinaturas", who: "b", status: "ok", shared: true });
-    add({ kind: "expense", desc: "Ração e veterinário", amount: wiggle(210, 9), date: d(4), category: "Pets", who: "b", status: "ok", shared: true });
-    if (i === 2 || i === 8) add({ kind: "expense", desc: "Consulta e exames", amount: 380, date: d(22), category: "Saúde", who: "a", status: "ok" });
-
-    add({ kind: "saving", desc: "Depósito na reserva", amount: 800, date: d(7), category: "Reservas", who: "a", status: "ok", reserveId: "r1" });
-    add({ kind: "saving", desc: "Depósito na viagem", amount: 600, date: d(7), category: "Reservas", who: "b", status: "ok", reserveId: "r2" });
-    add({ kind: "saving", desc: "Depósito no carro", amount: 500, date: d(25), category: "Reservas", who: "a", status: "ok", reserveId: "r3" });
-  });
-  // a receber no mês corrente
-  entries.push({ id: id(), kind: "income", desc: "Landing page (2ª parcela)", amount: 1500, date: `${now}-20`, category: "Freelance", who: "a", status: "pending" });
-  // meses anteriores já acertados entre os dois
-  for (const e of entries) if (e.shared && !e.date.startsWith(now)) e.settled = true;
-
-  const investments: Investment[] = [
-    { id: "i1", name: "Tesouro Selic", kind: "Renda fixa", invested: 12000, current: 12860, updated: today },
-    { id: "i2", name: "CDB 110% do CDI", kind: "Renda fixa", invested: 8000, current: 8415, updated: today },
-    { id: "i3", name: "Fundos imobiliários", kind: "Renda variável", invested: 5000, current: 5230, updated: today },
-  ];
-
-  const store: Store = {
-    names: { a: "Daniel", b: "Monique" },
-    rule: "half",
-    entries,
-    reserves,
-    investments,
-    fixed: seedFixed(Number(now.slice(0, 4))),
-    goals: [
-      { id: id(), title: "Guardar R$ 2.500 este mês", scope: "month", period: now, metric: "saved", target: 2500 },
-      { id: id(), title: "Gastar até R$ 400 com lazer", scope: "month", period: now, metric: "spend-cap", target: 400, category: "Lazer" },
-      { id: id(), title: "Fechar 2 clientes de freelance", scope: "month", period: now, metric: "count", target: 2, current: 1 },
-      { id: id(), title: "Revisar o seguro do carro", scope: "month", period: now, metric: "check", target: 1, done: false },
-      { id: id(), title: `Receber R$ 130 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "income", target: 130000 },
-      { id: id(), title: `Guardar R$ 24 mil em ${now.slice(0, 4)}`, scope: "year", period: now.slice(0, 4), metric: "saved", target: 24000 },
-    ],
-    history: [],
-  };
-  // patrimônio nos meses fechados: reservas até aquele mês + investimentos crescendo devagar
-  store.history = months.slice(0, -1).map((m, i) => {
-    const savedUntil = entries.filter((e) => e.kind === "saving" && e.date <= `${m}-31`).reduce((s, e) => s + e.amount, 0);
-    const start = reserves.reduce((s, r) => s + r.start, 0);
-    const inv = 26505 - (months.length - 1 - i) * 210;
-    return { month: m, value: Math.round(start + savedUntil + inv) };
-  });
-  return store;
-}

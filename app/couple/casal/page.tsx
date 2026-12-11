@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useStore } from "../lib/store";
+import { useCasal } from "../lib/casal";
 import { sair } from "../lib/api";
 import { useSessao } from "../lib/useSessao";
 import { ResumoCasal } from "../components/ResumoCasal";
@@ -15,13 +15,13 @@ import { RendaFixa } from "../components/RendaFixa";
 import { OssoPainel } from "../components/Skeleton";
 
 const NAV = [
-  { slug: "inicio", label: "Resumo do mês", exemplo: false },
-  { slug: "agenda", label: "Agenda e afazeres", exemplo: false },
-  { slug: "dinheiro", label: "Dinheiro", exemplo: true },
-  { slug: "divisao", label: "Divisão de contas", exemplo: true },
-  { slug: "patrimonio", label: "Patrimônio", exemplo: true },
-  { slug: "renda-fixa", label: "Renda fixa", exemplo: true },
-  { slug: "metas", label: "Metas", exemplo: true },
+  { slug: "inicio", label: "Resumo do mês" },
+  { slug: "agenda", label: "Agenda e afazeres" },
+  { slug: "dinheiro", label: "Dinheiro" },
+  { slug: "divisao", label: "Divisão de contas" },
+  { slug: "patrimonio", label: "Patrimônio" },
+  { slug: "renda-fixa", label: "Renda fixa" },
+  { slug: "metas", label: "Metas" },
 ] as const;
 type Slug = (typeof NAV)[number]["slug"];
 
@@ -43,7 +43,7 @@ function useHash(): Slug {
 export default function CasalPage() {
   const sessao = useSessao();
   const slug = useHash();
-  const { store, update, reset } = useStore();
+  const { store, erro, acoes } = useCasal();
   if (!sessao) return <OssoPainel secoes={7} />;
 
   return (
@@ -58,33 +58,32 @@ export default function CasalPage() {
           {NAV.map((n) => (
             <a key={n.slug} href={`#${n.slug}`} aria-current={slug === n.slug ? "page" : undefined}>
               {n.label}
-              {n.exemplo && <span className="cs-exemplo">exemplo</span>}
             </a>
           ))}
         </nav>
         <div className="mg-rail-foot">
-          <p style={{ margin: "0 0 6px" }}>Resumo e afazeres vêm da API. As seções marcadas como exemplo ainda usam dados fictícios deste navegador.</p>
-          <button type="button" className="mg-link mg-link--move" style={{ padding: 0 }} onClick={reset}>
-            Restaurar exemplo
-          </button>
-          <p style={{ margin: "12px 0 0" }}>
+          <p style={{ margin: 0 }}>
             {sessao.pessoa.nome} ·{" "}
             <button type="button" className="mg-link" style={{ padding: 0 }} onClick={sair}>Sair</button>
           </p>
         </div>
       </aside>
       <main className="mg-main">
-        {store && (
-          <div className="mg-page">
-            {slug === "inicio" && <ResumoCasal />}
-            {slug === "dinheiro" && <Dinheiro s={store} update={update} />}
-            {slug === "divisao" && <Divisao s={store} update={update} />}
-            {slug === "patrimonio" && <Patrimonio s={store} update={update} />}
-            {slug === "renda-fixa" && <RendaFixa s={store} update={update} />}
-            {slug === "metas" && <Metas s={store} update={update} />}
-            {slug === "agenda" && <Agenda />}
-          </div>
-        )}
+        <div className="mg-page">
+          {erro && <p role="alert" className="cs-login-erro">{erro}</p>}
+          {slug === "inicio" && <ResumoCasal />}
+          {slug === "agenda" && <Agenda />}
+          {slug !== "inicio" && slug !== "agenda" && !store && <OssoPainel secoes={3} />}
+          {store && (
+            <>
+              {slug === "dinheiro" && <Dinheiro s={store} a={acoes} />}
+              {slug === "divisao" && <Divisao s={store} a={acoes} />}
+              {slug === "patrimonio" && <Patrimonio s={store} a={acoes} />}
+              {slug === "renda-fixa" && <RendaFixa s={store} a={acoes} />}
+              {slug === "metas" && <Metas s={store} a={acoes} />}
+            </>
+          )}
+        </div>
       </main>
     </div>
   );
