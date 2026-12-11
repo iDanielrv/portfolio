@@ -4,7 +4,7 @@ import "./globals.css";
 /**
  * 404 para URLs que não casam com nenhuma rota.
  *
- * Com vários layouts raiz (app/(site), app/(mabi), app/management) não existe
+ * Com vários layouts raiz (app/(site), app/(mabi), app/couple) não existe
  * um layout único para compor o 404, então o Next usa este arquivo, que
  * precisa trazer o próprio <html>. Visual mínimo, nas cores do portfolio.
  */

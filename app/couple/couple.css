@@ -1,0 +1,215 @@
+/* Peças do painel do casal que o painel de gestão não tem. Mesmos tokens (.mg). */
+.cs-couple { margin: 0; padding: 4px 8px 0; font-size: 19px; font-weight: 700; line-height: 1.25; }
+
+.cs-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+.cs-stats > div { padding: 16px 20px; border-left: 1px solid var(--rule); }
+.cs-stats > div:first-child { border-left: 0; }
+.cs-stats span { font-size: 13px; color: var(--ink-2); }
+.cs-stats strong { display: block; margin-top: 2px; font-size: 22px; }
+.cs-hint { margin: -6px 0 24px; font-size: 14px; color: var(--ink-2); }
+
+.cs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.cs-card { padding: 18px 20px; }
+.cs-card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.cs-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.cs-row:first-of-type { border-top: 0; }
+
+/* barras horizontais */
+.cs-hbars { display: grid; gap: 8px; }
+.cs-hbar { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 10px; font-size: 14px; }
+.cs-hbar > span { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-hbar-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cs-hbar-track i { display: block; height: 14px; border-radius: 0 4px 4px 0; flex-shrink: 0; max-width: calc(100% - 96px); }
+.cs-hbar-track b { font-size: 13px; white-space: nowrap; }
+
+/* gráficos SVG */
+.cs-chart { margin: 0; }
+.cs-chart svg { display: block; width: 100%; height: auto; }
+.cs-legend { display: flex; gap: 16px; margin-bottom: 6px; font-size: 13px; color: var(--ink-2); }
+.cs-legend i, .cs-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.cs-tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  min-width: 170px;
+  padding: 8px 10px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.cs-tip span { display: flex; justify-content: space-between; gap: 10px; color: #cfd5df; }
+.cs-tip b { color: #fff; }
+
+/* filtros em pílula */
+.cs-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.cs-pills button {
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cs-pills button[aria-pressed="true"] { background: var(--pen-soft); border-color: var(--pen); color: var(--pen); font-weight: 700; }
+
+.cs-who { font-size: 12px; color: var(--ink-3); }
+.cs-badge { padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--paper); color: var(--ink-2); white-space: nowrap; }
+.cs-badge--pending { background: #fdf1e3; color: #8a4a12; }
+.mg-list .cs-badge { flex-shrink: 0; }
+
+/* divisão */
+.cs-verdict { padding: 24px; margin-bottom: 16px; }
+.cs-verdict p { margin: 0; color: var(--ink-2); }
+.cs-verdict strong { display: block; margin: 4px 0 12px; font-size: 30px; line-height: 1.15; }
+
+/* patrimônio */
+.cs-big { font-size: 40px; font-weight: 700; line-height: 1.1; }
+.cs-reserves { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.cs-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cs-table th { padding: 10px 16px; text-align: left; font-size: 13px; font-weight: 700; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.cs-table td { padding: 10px 16px; border-top: 1px solid var(--rule); }
+.cs-table tr:first-child td { border-top: 0; }
+.cs-table .r { text-align: right; }
+.cs-table input { width: 110px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 6px; font: inherit; text-align: right; }
+
+.cs-tabs { display: inline-flex; padding: 3px; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: 9px; background: var(--sheet); }
+.cs-tabs button { padding: 6px 14px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.cs-tabs button[aria-pressed="true"] { background: var(--pen-soft); color: var(--pen); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .cs-stats { grid-template-columns: 1fr 1fr; }
+  .cs-stats > div:nth-child(3) { border-left: 0; }
+  .cs-stats > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .cs-two { grid-template-columns: 1fr; }
+  .cs-hbar { grid-template-columns: 96px 1fr; }
+  .cs-table { font-size: 13px; }
+  .cs-table th, .cs-table td { padding: 8px 10px; }
+}
+
+/* formulário curto que não quebra linha (valor + botão) */
+.cs-inline { flex-wrap: nowrap; }
+.cs-inline .mg-input { flex: 1 1 auto; }
+
+/* renda fixa */
+.cs-fixed { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.cs-fixed--due { border-color: var(--pen); }
+.cs-fixed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.cs-fixed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0 0 14px; }
+.cs-fixed-grid dt { font-size: 12px; color: var(--ink-3); }
+.cs-fixed-grid dd { margin: 2px 0 0; font-size: 15px; }
+.cs-fixed-grid dd b { font-size: 18px; }
+.cs-fixed-grid small { display: block; font-size: 12px; color: var(--ink-3); }
+.cs-fixed-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.cs-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 640px) { .cs-fixed { grid-template-columns: 1fr; } }
+.mg-form .cs-field .mg-input { flex: none; width: auto; min-width: 150px; }
+.mg-form .cs-field { flex: 0 1 auto; }
+
+/* ---------- login, escolha (Daniel · Casal · Monique) e páginas pessoais ---------- */
+.cs-login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+.cs-login-card { width: 100%; max-width: 380px; padding: 32px 28px; }
+.cs-login-card h1 { margin: 4px 0 4px; font-size: 26px; }
+.cs-login-card .mg-sub { margin: 0 0 24px; }
+.cs-login-form { display: grid; gap: 16px; }
+.cs-login-field { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.cs-login-field .mg-input { width: 100%; font-weight: 400; }
+.cs-login-erro { margin: 0 0 12px; color: var(--out); font-size: 14px; }
+.cs-login-btn { width: 100%; justify-content: center; }
+.cs-login-btn:disabled { opacity: 0.7; cursor: progress; }
+
+.cs-hub { max-width: 1040px; margin: 0 auto; padding: 48px 24px 64px; min-height: 100vh; }
+.cs-hub-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.cs-hub-head h1 { margin: 2px 0 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
+.cs-back { padding: 0; font-weight: 700; }
+.cs-back::before { content: "‹ "; }
+.cs-hub-cards { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 16px; align-items: stretch; }
+.cs-hub-card { display: flex; flex-direction: column; gap: 6px; padding: 24px; color: inherit; text-decoration: none; border: 1px solid var(--rule); transition: border-color 0.15s, transform 0.15s; min-height: 260px; }
+.cs-hub-card:hover { border-color: var(--pen); }
+.cs-hub-card:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+.cs-hub-card h2 { margin: 0; font-size: 26px; }
+.cs-hub-card .mg-sub { margin: 0; }
+.cs-hub-card--casal { background: var(--pen-soft); border-color: var(--pen); }
+.cs-hub-count { margin: 12px 0 4px; font-weight: 700; color: var(--ink-2); }
+.cs-hub-preview { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; flex: 1; }
+.cs-hub-preview b { margin-right: 4px; }
+.cs-hub-go { align-self: flex-start; margin-top: 12px; font-weight: 700; color: var(--pen); }
+.cs-hub-go::after { content: " ›"; }
+.cs-col-title { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .cs-hub { padding: 28px 16px 48px; }
+  .cs-hub-cards { grid-template-columns: 1fr; }
+  .cs-hub-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-hub-card { transition: none; } }
+
+/* .mg traz a grade do painel (barra + conteúdo); nestas telas é uma coluna só */
+.mg.cs-page, .mg.cs-login { display: block; }
+.mg.cs-login { display: grid; }
+.cs-exemplo { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--rule); color: var(--ink-2); font-size: 11px; font-weight: 400; }
+
+/* ---------- agenda (compromissos e lembretes) ---------- */
+.cs-agenda-form { padding: 14px 16px; margin-bottom: 20px; }
+.cs-agenda-form .mg-input[type="date"], .cs-agenda-form .mg-input[type="time"] { flex: none; width: auto; }
+.cs-agenda { display: grid; gap: 18px; }
+.cs-agenda-dia h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.cs-agenda-dia h3.cs-agenda-hoje { color: var(--pen); }
+.cs-agenda-hora { flex: none; width: 64px; font-weight: 700; font-size: 14px; color: var(--ink); }
+.cs-agenda-passados { margin-top: 12px; opacity: 0.75; }
+.cs-dono { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+.cs-dono--casal { background: var(--pen-soft); color: var(--pen); }
+.cs-dono--a, .cs-dono--b { background: var(--rule); color: var(--ink-2); }
+.mg-overview:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .mg-overview:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr; } }
+
+/* O globals.css deixa o fundo preto no modo escuro do sistema; o MoDan é sempre claro.
+   Sem isto, a tela pisca preta enquanto carrega. */
+html:has(body.cs-body), body.cs-body { background: #eceff3; color-scheme: light; }
+
+/* ---------- skeleton (carregando) ---------- */
+.cs-osso {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e2e6ec 0%, #eef1f5 45%, #e2e6ec 90%);
+  background-size: 220% 100%;
+  animation: cs-brilho 1.5s ease-in-out infinite;
+}
+.mg-sheet .cs-osso { background-image: linear-gradient(90deg, #e9ecf1 0%, #f5f7f9 45%, #e9ecf1 90%); }
+.cs-osso-2 { margin-top: 8px; }
+.cs-osso-mini { display: grid; gap: 12px; padding-top: 4px; }
+.cs-osso-barra { display: flex; align-items: center; gap: 12px; }
+.cs-osso-barra .cs-osso:last-child { flex: 1 1 auto; }
+.cs-osso-nav { display: grid; gap: 18px; margin-top: 28px; padding-left: 10px; }
+.mg-list li .mg-date .cs-osso + .cs-osso { margin-top: 6px; }
+.cs-hub-preview .cs-osso { margin-bottom: 8px; }
+.cs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes cs-brilho { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { .cs-osso { animation: none; } }
+/* mesma altura da caixa de verdade (rótulo 13px e valor 22px, com a altura de linha) */
+.mg-totals .cs-osso:first-child { margin: 5px 0 4px; }
+.mg-totals .cs-osso-valor { margin: 8px 0 7.5px; }
+@media (max-width: 760px) { .mg-totals .cs-osso-valor { height: 16px !important; margin: 4px 0 3px; } }
+
+/* ---------- dois fatores ---------- */
+.cs-login-card--largo { max-width: 440px; }
+.cs-2fa-passos { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.cs-2fa-passo3 { margin: 0; font-size: 14px; }
+.cs-2fa-qr { display: grid; place-items: center; margin: 8px 0 12px; }
+.cs-2fa-qr img { display: block; width: 200px; height: 200px; image-rendering: pixelated; border: 1px solid var(--rule); border-radius: 8px; }
+.cs-2fa-chave { margin: 0 0 20px; font-size: 14px; }
+.cs-2fa-chave summary { cursor: pointer; color: var(--pen); font-weight: 700; }
+.cs-2fa-chave p.num { margin: 10px 0 4px; padding: 10px 12px; background: var(--paper); border-radius: 6px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; word-break: break-all; user-select: all; }
+.cs-codigo { font-size: 22px; font-weight: 700; letter-spacing: 0.3em; text-align: center; }
+.cs-codigo::placeholder { color: var(--rule); letter-spacing: 0.3em; }
+.cs-2fa-voltar { justify-self: center; padding: 0; }
+.cs-2fa-codigos { list-style: none; margin: 0 0 12px; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; background: var(--paper); border-radius: 8px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; text-align: center; user-select: all; }
+.cs-2fa-acoes { display: flex; gap: 16px; margin-bottom: 16px; }
+.cs-2fa-acoes .mg-link { padding: 0; }
+.cs-2fa-guardei { margin: 0 0 16px; }
