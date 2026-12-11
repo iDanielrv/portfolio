@@ -107,13 +107,3 @@ export function timeLeft(days: number) {
   const y = Math.floor(months / 12), m = months % 12;
   return `faltam ${y} ${y === 1 ? "ano" : "anos"}${m ? ` e ${m} ${m === 1 ? "mês" : "meses"}` : ""}`;
 }
-
-export function seedFixed(year: number): FixedIncome[] {
-  return [
-    { id: "f1", name: "Tesouro Prefixado 2029", kind: "Tesouro Prefixado", who: "a", invested: 5000, rate: 14.2, start: `${year - 1}-03-10`, maturity: "2029-01-01" },
-    { id: "f2", name: "LCI 2 anos", kind: "LCI", issuer: "Banco A", who: "b", invested: 4000, rate: 11.8, start: `${year - 1}-06-16`, maturity: `${year + 1}-06-15`, reserveId: "r2" },
-    { id: "f3", name: "CDB prefixado", kind: "CDB", issuer: "Banco B", who: "a", invested: 6000, rate: 13.1, start: `${year}-02-03`, maturity: `${year + 2}-02-03` },
-    { id: "f4", name: "Tesouro Prefixado 2031", kind: "Tesouro Prefixado", who: "b", invested: 3000, rate: 13.6, start: `${year}-08-20`, maturity: "2031-01-01" },
-    { id: "f5", name: "CDB 1 ano", kind: "CDB", issuer: "Banco B", who: "a", invested: 2000, rate: 12.5, start: `${year - 1}-11-05`, maturity: `${year}-11-05` },
-  ];
-}

@@ -151,7 +151,6 @@
 /* .mg traz a grade do painel (barra + conteúdo); nestas telas é uma coluna só */
 .mg.cs-page, .mg.cs-login { display: block; }
 .mg.cs-login { display: grid; }
-.cs-exemplo { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--rule); color: var(--ink-2); font-size: 11px; font-weight: 400; }
 
 /* ---------- agenda (compromissos e lembretes) ---------- */
 .cs-agenda-form { padding: 14px 16px; margin-bottom: 20px; }

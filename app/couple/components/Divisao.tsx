@@ -4,21 +4,20 @@ import { formatBRL, formatDate } from "@/app/couple/shared/format";
 import { currentMonth } from "@/app/couple/shared/goals";
 import { Empty, SectionHead } from "@/app/couple/shared/ui";
 import { split, type Store } from "../lib/data";
-import type { Update } from "../lib/store";
+import type { AcoesCasal } from "../lib/casal";
 
-export function Divisao({ s, update }: { s: Store; update: Update }) {
+export function Divisao({ s, a }: { s: Store; a: AcoesCasal }) {
   const sp = split(s, currentMonth());
   const pctA = Math.round(sp.shareA * 100);
-  const settle = () =>
-    update((st) => ({ ...st, entries: st.entries.map((e) => (e.kind === "expense" && e.shared ? { ...e, settled: true } : e)) }));
+  const settle = () => void a.acertar();
 
   return (
     <>
       <SectionHead title="Divisão de contas" description="As despesas do casal, quem pagou e quanto um deve ao outro." />
 
       <div className="cs-tabs" role="group" aria-label="Regra da divisão">
-        <button type="button" aria-pressed={s.rule === "half"} onClick={() => update((st) => ({ ...st, rule: "half" }))}>Meio a meio</button>
-        <button type="button" aria-pressed={s.rule === "income"} onClick={() => update((st) => ({ ...st, rule: "income" }))}>Proporcional à renda</button>
+        <button type="button" aria-pressed={s.rule === "half"} onClick={() => void a.mudarRegra("half")}>Meio a meio</button>
+        <button type="button" aria-pressed={s.rule === "income"} onClick={() => void a.mudarRegra("income")}>Proporcional à renda</button>
       </div>
 
       <section className="mg-sheet cs-verdict">
