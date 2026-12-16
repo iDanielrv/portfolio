@@ -17,7 +17,7 @@ type Props = {
  * que ele pede chega ao servidor como cross-site e sem Referer. Em produção
  * isso não importa, mas o `next dev` bloqueia esses pedidos a `/_next/*` (e o
  * `allowedDevOrigins` não ajuda, porque não há host para liberar): as demos que
- * são rotas do próprio app, como `/mabi`, abriam sem CSS nem JS. Em dev a
+ * são rotas do próprio app (como foi o `/mabi`) abriam sem CSS nem JS. Em dev a
  * prévia ganha `allow-same-origin`; em produção o sandbox continua o mesmo.
  */
 const SANDBOX =

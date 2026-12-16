@@ -147,9 +147,9 @@ export default function HomePt() {
             <span>PostgreSQL</span>
             <span>Tailwind CSS</span>
           </div>
-          <Link className="case-link" href="/mabi">
-            Ver a página no ar <span aria-hidden="true">→</span>
-          </Link>
+          <a className="case-link" href="https://mabicarnes.com.br" target="_blank" rel="noopener">
+            Ver o site no ar <span aria-hidden="true">→</span>
+          </a>
         </div>
         <div className="result">
           <span className="result-big is-word">No ar</span>
