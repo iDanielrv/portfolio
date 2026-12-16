@@ -7,10 +7,10 @@ Portfolio pessoal construído com [Next.js](https://nextjs.org) (App Router) e T
 - **`/`** — portfolio (tema claro, direção "Case-first"): about, casos, experiência, skills e contato.
 - **`/pt`** — a mesma home em português, escrita para buscas como "desenvolvedor em Americana". As duas versões se apontam com `hreflang` (metadata e sitemap) e têm um botão de idioma no cabeçalho. Mudou o texto de uma, mude o da outra.
 - **`/labs`** — galeria de landing pages para comércio local. Cada card mostra um poster estático e troca para a página ao vivo (iframe) no hover.
-- **`/mabi`** — landing page do Açougue Mabi, cliente real. Aparece também como card em destaque no `/labs`. Hospedada aqui temporariamente; deve sair para um projeto próprio no futuro.
+- **`/mabi`** — vitrine da landing page do Açougue Mabi, cliente real. Aparece também como card em destaque no `/labs`. É `noindex` e fica fora do sitemap: o site oficial do cliente vive no repo `iDanielrv/mabi-site`, destinado a `mabicarnes.com.br`. Quando ele estiver no ar, esta rota sai e o card passa a levar para lá.
 - **`/management`** — protótipo de painel de gestão que guarda dados no `localStorage` (`noindex`).
 
-`/management` fica fora do `sitemap.xml`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
+`/management` e `/mabi` ficam fora do `sitemap.xml`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
 
 ## Estrutura
 

@@ -22,7 +22,10 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/mabi" },
-  robots: { index: true, follow: true },
+  // Vitrine do caso no portfolio, fora do Google: o site oficial do cliente vai
+  // para mabicarnes.com.br (repo iDanielrv/mabi-site) e esta cópia não deve
+  // disputar com ele na busca. Também fica fora do sitemap.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     url: "/mabi",
