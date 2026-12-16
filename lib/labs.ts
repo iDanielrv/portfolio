@@ -35,7 +35,7 @@ export type Lab = {
    * Ganha etiqueta própria e fica de fora do aviso de negócio fictício.
    */
   client?: boolean;
-  /** Sobrescreve o caminho, para demos que não vivem em public/labs. */
+  /** Sobrescreve o caminho, para demos que não vivem em public/labs (pode ser um site externo). */
   url?: string;
 };
 
@@ -51,7 +51,8 @@ export function labPoster(lab: Lab): string {
 
 /** O mesmo caminho, sem o index.html — é o que a barra do card mostra. */
 export function labPath(lab: Lab): string {
-  return labUrl(lab).replace(/\/index\.html$/, "");
+  // site externo aparece só pelo domínio, como na barra do navegador
+  return labUrl(lab).replace(/^https?:\/\//, "").replace(/\/index\.html$/, "");
 }
 
 const NUMERALS: Record<Locale, string[]> = {
@@ -82,7 +83,7 @@ export const labs: Lab[] = [
     },
     featured: true,
     client: true,
-    url: "/mabi",
+    url: "https://mabicarnes.com.br",
   },
   {
     slug: "espaco-fofurinha",

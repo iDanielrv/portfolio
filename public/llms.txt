@@ -13,11 +13,11 @@
 - [Portfolio](https://danielripper.com.br/): about, selected work, experience, skills and contact
 - [Portfólio em português](https://danielripper.com.br/pt): the same portfolio in Brazilian Portuguese — desenvolvedor fullstack e programador em Americana, SP
 - [Labs — storefront studies](https://danielripper.com.br/labs): gallery of landing pages for Brazilian local businesses; one is real client work (Açougue MABI), the others are self-directed studies of fictional businesses
-- [Açougue MABI](https://danielripper.com.br/mabi): live landing page for a real client, a premium-cuts butcher shop that takes orders on WhatsApp
+- [Mabi Carnes](https://mabicarnes.com.br): live website of a real client, a butcher shop in Americana, SP that takes orders on WhatsApp (built by Daniel, hosted on the client's own domain)
 
 ## Selected work
 
-- Açougue MABI (freelance, client work): public landing page plus the shop's internal system, a desktop app for the staff backed by a REST API and PostgreSQL. First built with Electron, Next.js and Nest.js; being migrated to .NET 10 (WPF and ASP.NET Core).
+- Açougue MABI (freelance, client work): public website at mabicarnes.com.br plus the shop's internal system, a desktop app for the staff backed by a REST API and PostgreSQL. First built with Electron, Next.js and Nest.js; being migrated to .NET 10 (WPF and ASP.NET Core).
 - Hybriun (2024 — present, remote): end-to-end custom software across several production projects. A shared component layer cut delivery time on new interfaces by about 30%. Stack: Nest.js, TypeScript, React, Next.js, Prisma, MySQL.
 - Hyundai Autoever (2022 — 2024): internal corporate systems at a global automotive group, with structured QA, code review and Git Flow. Stack: Vue.js, Node.js, Express, MongoDB.
 

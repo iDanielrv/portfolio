@@ -145,9 +145,9 @@ export default function Home() {
             <span>PostgreSQL</span>
             <span>Tailwind CSS</span>
           </div>
-          <Link className="case-link" href="/mabi">
-            See the live page <span aria-hidden="true">→</span>
-          </Link>
+          <a className="case-link" href="https://mabicarnes.com.br" target="_blank" rel="noopener">
+            See the live site <span aria-hidden="true">→</span>
+          </a>
         </div>
         <div className="result">
           <span className="result-big is-word">Live</span>
