@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, lastModified, changeFrequency: "monthly", priority: 1, alternates: { languages: homeLanguages } },
     { url: `${SITE}/pt`, lastModified, changeFrequency: "monthly", priority: 1, alternates: { languages: homeLanguages } },
-    // /couple é interno (noindex) e fica de fora
     { url: `${SITE}/labs`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
 }
