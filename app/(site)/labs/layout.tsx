@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { labs } from "@/lib/labs";
 
-const TITLE = "Labs — Storefront studies";
+const TITLE = "Portfolio — Websites & landing pages";
 // sem listar os nichos: a lista envelhece toda vez que uma landing entra
-const DESCRIPTION = `${labs.length} landing pages for Brazilian local businesses — real client work alongside self-directed studies. Hand-written HTML and CSS, no framework.`;
+const DESCRIPTION = `${labs.length} landing pages for Brazilian local businesses — client work and demo projects, each with its own art direction. Hand-written HTML and CSS, no framework.`;
 
 export const metadata: Metadata = {
   // o template do layout raiz acrescenta " — Daniel Ripper Vitorino"
