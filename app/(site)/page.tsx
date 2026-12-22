@@ -7,7 +7,9 @@ import {
   PHONE_TEXT,
   whatsappLink,
 } from "@/lib/contact";
-import { labs } from "@/lib/labs";
+import { ContactBanner } from "@/app/_shared/ContactBanner";
+import { PortfolioSection } from "@/app/_shared/PortfolioSection";
+import { SectionNav } from "@/app/_shared/SectionNav";
 import "./portfolio.css";
 
 // a versão em português fica em app/(site-pt)/pt/page.tsx: mudou aqui, mude lá
@@ -15,28 +17,22 @@ const WHATSAPP = whatsappLink(
   "Hi Daniel! I found your portfolio and would like to talk about a project.",
 );
 
+// na ordem em que aparecem na página
+const SECTIONS = [
+  { id: "portfolio", label: "Portfolio" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function Home() {
   return (
     <div className="wrap">
       <header className="bar">
         <div className="bar-mark">DANIEL RIPPER VITORINO</div>
-        <ul className="bar-nav">
-          <li>
-            <a href="#about">About</a>
-          </li>
-          <li>
-            <a href="#work">Work</a>
-          </li>
-          <li>
-            <a href="#experience">Experience</a>
-          </li>
-          <li>
-            <a href="#skills">Skills</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-        </ul>
+        <SectionNav items={SECTIONS} label="Sections" />
         <Link className="bar-lang" href="/pt" hrefLang="pt-BR" lang="pt-BR">
           Português
         </Link>
@@ -67,8 +63,8 @@ export default function Home() {
           </span>
         </div>
         <div className="hero-cta">
-          <a className="btn btn-solid" href="#work">
-            See the work
+          <a className="btn btn-solid" href="#portfolio">
+            See my portfolio
           </a>
           <a
             className="btn btn-ghost"
@@ -83,6 +79,9 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      {/* ── PORTFOLIO ── */}
+      <PortfolioSection locale="en" />
 
       {/* ── ABOUT ── */}
       <h2 className="sec-label" id="about">
@@ -211,37 +210,6 @@ export default function Home() {
           <span className="result-cap">
             two years inside a global automotive group, with QA, code review and
             Git Flow as the norm
-          </span>
-        </div>
-      </article>
-
-      <article className="case reveal">
-        <div className="case-num">04</div>
-        <div className="case-body">
-          <h3>Labs — storefront studies</h3>
-          <div className="case-role">
-            Studies &amp; client work · art direction &amp; front-end
-          </div>
-          <p>
-            Landing pages for Brazilian local businesses — butcher, pet shop,
-            dental practice, psychology, barbershop and more. Hand-written HTML
-            and CSS, with no framework and no component library.
-          </p>
-          <div className="stack">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>SVG</span>
-            <span>Art direction</span>
-          </div>
-          <Link className="case-link" href="/labs">
-            Open the gallery <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div className="result">
-          <span className="result-big">{labs.length}</span>
-          <span className="result-cap">
-            complete pages, each a different art direction — the visual range on
-            display
           </span>
         </div>
       </article>
@@ -451,6 +419,8 @@ export default function Home() {
           </ul>
         </div>
       </div>
+
+      <ContactBanner locale="en" href={WHATSAPP} />
 
       <footer className="foot">
         <span>Daniel Ripper Vitorino — Fullstack Developer</span>

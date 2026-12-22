@@ -26,12 +26,12 @@ export type Lab = {
   name: string;
   /** Segmento do comércio, usado como etiqueta. */
   segment: Text;
-  /** O que este estudo explora, em uma frase. */
+  /** O que este projeto traz, em uma frase. */
   blurb: Text;
   /** Ocupa a largura toda no topo da galeria. Use em apenas um. */
   featured?: boolean;
   /**
-   * Trabalho para cliente de verdade, não estudo.
+   * Trabalho para cliente de verdade, não projeto demonstrativo.
    * Ganha etiqueta própria e fica de fora do aviso de negócio fictício.
    */
   client?: boolean;
@@ -152,23 +152,23 @@ export const labs: Lab[] = [
 
 /** Texto da galeria /labs. */
 export const labsCopy = {
-  back: { pt: "Portfolio", en: "Portfolio" },
-  eyebrow: { pt: "Labs", en: "Labs" },
-  titleLead: { pt: "Estudos de", en: "Storefront" },
-  titleAccent: { pt: "vitrine", en: "studies" },
+  back: { pt: "Início", en: "Home" },
+  eyebrow: { pt: "Portfólio", en: "Portfolio" },
+  titleLead: { pt: "Sites e", en: "Websites &" },
+  titleAccent: { pt: "landing pages", en: "landing pages" },
   lede: {
-    pt: "{n} landing pages para comércio de bairro. As marcadas como cliente são trabalho real; as demais, estudos de negócios que não existem — tom de voz, ritmo de leitura e o caminho até o contato.",
-    en: "{n} landing pages for neighborhood commerce. The ones marked as client work are real; the rest are studies of businesses that don't exist — tone of voice, reading rhythm, and the path to getting in touch.",
+    pt: "{n} landing pages para comércio de bairro. Cada uma com direção de arte, tom de voz e ritmo de leitura próprios, e um caminho curto até o contato.",
+    en: "{n} landing pages for neighborhood commerce. Each has its own art direction, tone of voice and reading rhythm, and a short path to getting in touch.",
   },
   note: {
-    pt: "Nos estudos, nomes, preços, telefones e endereços são de demonstração.",
-    en: "In the studies, names, prices, phone numbers and addresses are placeholders.",
+    pt: "Projetos sem a etiqueta \"Cliente\" são demonstrativos: nomes, preços e contatos são ilustrativos.",
+    en: "Projects without the \"Client work\" tag are demos: names, prices and contact details are illustrative.",
   },
   clientTag: { pt: "Cliente", en: "Client work" },
   open: { pt: "Abrir", en: "Open" },
   previewAlt: { pt: "Prévia da landing page", en: "Preview of the landing page" },
   foot: {
-    pt: "Os estudos são HTML e CSS escritos à mão, sem framework nem biblioteca de componentes. Passe o mouse num card e o retrato vira a página de verdade, rodando.",
-    en: "The studies are hand-written HTML and CSS — no framework, no component library. Hover a card and the still becomes the real page, running. The pages themselves are in Portuguese, since that is who they were built for.",
+    pt: "Páginas em HTML e CSS escritos à mão, sem framework nem biblioteca de componentes. Passe o mouse num card e o retrato vira a página de verdade, rodando.",
+    en: "Hand-written HTML and CSS — no framework, no component library. Hover a card and the still becomes the real page, running. The pages themselves are in Portuguese, since that is who they were built for.",
   },
 } satisfies Record<string, Text>;

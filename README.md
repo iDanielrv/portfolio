@@ -8,9 +8,8 @@ Portfolio pessoal construído com [Next.js](https://nextjs.org) (App Router) e T
 - **`/pt`** — a mesma home em português, escrita para buscas como "desenvolvedor em Americana". As duas versões se apontam com `hreflang` (metadata e sitemap) e têm um botão de idioma no cabeçalho. Mudou o texto de uma, mude o da outra.
 - **`/labs`** — galeria de landing pages para comércio local. Cada card mostra um poster estático e troca para a página ao vivo (iframe) no hover.
 - **`/mabi`** — redireciona (308) para `https://mabicarnes.com.br`, o site do Açougue Mabi, cliente real. O código do site vive no repo `iDanielrv/mabi-site`. No portfolio ficam só o caso na home e o card em destaque no `/labs`, que levam para o domínio do cliente.
-- **`/management`** — protótipo de painel de gestão que guarda dados no `localStorage` (`noindex`).
 
-`/couple` fica fora do `sitemap.xml`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
+O painel do casal (MoDan) saiu daqui: vive no repo `iDanielrv/modan-web`. Toda rota indexável declara o próprio `alternates.canonical`; sem isso ela herda o `"/"` do layout raiz e se apresenta como cópia da home.
 
 ## Estrutura
 
@@ -26,7 +25,6 @@ app/
     opengraph-image.png
     labs/               # rota "/labs" — galeria (page, LabPreview, labs.css, opengraph-image)
   (site-pt)/pt/         # rota "/pt" — layout raiz em pt-BR (só para o <html lang>), page usa o portfolio.css de (site)
-  management/           # rota "/management" — protótipo com layout raiz próprio (noindex)
   global-not-found.tsx  # 404 de URLs desconhecidas (experimental.globalNotFound)
   globals.css           # Tailwind, importado por cada layout raiz
   sitemap.ts  robots.ts  favicon.ico
@@ -41,7 +39,7 @@ scripts/
   make-og.mjs           # gera a imagem de Open Graph
 ```
 
-Navegar entre layouts raiz diferentes (por exemplo, de `/` para `/couple`) faz um carregamento completo de página. É esperado: são sites distintos.
+Navegar entre layouts raiz diferentes (por exemplo, de `/` para `/pt`) faz um carregamento completo de página. É esperado.
 
 ## Desenvolvimento
 

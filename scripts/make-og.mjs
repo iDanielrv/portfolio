@@ -1,19 +1,21 @@
-// Gera app/opengraph-image.png (1200×630) no estilo da home: papel frio,
-// serifa editorial, azul-sinal contido. SVG → PNG via sharp (já no projeto).
+// Gera as opengraph-image.png (1200×630) no estilo da home: fundo areia,
+// serifa editorial, verde-escuro nos detalhes. SVG → PNG via sharp (já no projeto).
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const out = join(__dirname, "..", "app", "opengraph-image.png");
+const outs = ["(site)", "(site)/labs", "(site-pt)/pt"].map((dir) =>
+  join(__dirname, "..", "app", dir, "opengraph-image.png"),
+);
 
-const PAPER = "#E8EAED";
-const INK = "#11151A";
-const INK3 = "#4E5762";
-const RULE = "#C3C8CF";
-const SIGNAL = "#0F3DDE";
+const PAPER = "#E5DAC5";
+const INK = "#1A1814";
+const INK3 = "#564E40";
+const RULE = "#C2B396";
+const SIGNAL = "#2A4A30";
 const SERIF = "DejaVu Serif, Georgia, serif";
-const MONO = "DejaVu Sans Mono, monospace";
+const MONO = "DejaVu Sans Mono, Consolas, monospace";
 
 const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="${PAPER}"/>
@@ -38,5 +40,5 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <text x="1110" y="572" text-anchor="end" font-family="${MONO}" font-size="19" fill="${INK3}">Americana, Brazil · Remote</text>
 </svg>`;
 
-await sharp(Buffer.from(svg)).png().toFile(out);
-console.log("wrote", out);
+for (const out of outs) await sharp(Buffer.from(svg)).png().toFile(out);
+console.log("wrote", outs);

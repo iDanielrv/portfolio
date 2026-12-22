@@ -4,7 +4,7 @@ import "./globals.css";
 /**
  * 404 para URLs que não casam com nenhuma rota.
  *
- * Com vários layouts raiz (app/(site), app/(site-pt), app/couple) não existe
+ * Com vários layouts raiz (app/(site) e app/(site-pt)) não existe
  * um layout único para compor o 404, então o Next usa este arquivo, que
  * precisa trazer o próprio <html>. Visual mínimo, nas cores do portfolio.
  */
@@ -22,8 +22,8 @@ export default function GlobalNotFound() {
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#E8EAED",
-          color: "#11151A",
+          background: "#E5DAC5",
+          color: "#1A1814",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -35,7 +35,7 @@ export default function GlobalNotFound() {
               fontSize: 12.5,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#4E5762",
+              color: "#564E40",
             }}
           >
             404
@@ -51,14 +51,14 @@ export default function GlobalNotFound() {
           >
             This page doesn&apos;t exist.
           </h1>
-          <p style={{ margin: "18px 0 0", lineHeight: 1.6, color: "#2B333C" }}>
+          <p style={{ margin: "18px 0 0", lineHeight: 1.6, color: "#36322A" }}>
             The link may be old or mistyped.
           </p>
           <p style={{ margin: "28px 0 0" }}>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages --
                 este 404 fica fora de qualquer layout raiz: a ida para "/" é
                 sempre um carregamento completo, e o <Link> não traria ganho */}
-            <a href="/" style={{ color: "#0F3DDE" }}>
+            <a href="/" style={{ color: "#2A4A30" }}>
               ← Back to the portfolio
             </a>
           </p>
